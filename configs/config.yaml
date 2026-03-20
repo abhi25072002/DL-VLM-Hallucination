@@ -1,0 +1,87 @@
+# ==============================================================================
+# VLM Hallucination Evaluation — Configuration
+# ==============================================================================
+
+# ----- Paths -----
+paths:
+  # COCO 2017 Training Data
+  coco_train_images: "data/coco/train2017"
+  coco_train_annotations: "data/coco/annotations/instances_train2017.json"
+  coco_train_captions: "data/coco/annotations/captions_train2017.json"
+
+  # COCO 2014 Validation Data (used for custom evaluation)
+  coco_val_images: "data/coco/val2014"
+  coco_val_annotations: "data/coco/annotations/instances_val2014.json"
+  coco_val_captions: "data/coco/annotations/captions_val2014.json"
+
+  # POPE Benchmark
+  pope_dir: "data/pope"
+  pope_image_dir: "data/coco/val2014"  # POPE uses COCO val2014 images
+
+  # Output
+  output_dir: "outputs"
+  checkpoint_dir: "checkpoints"
+
+# ----- Model -----
+model:
+  model_id: "llava-hf/llava-1.5-7b-hf"
+  torch_dtype: "float16"
+  load_in_4bit: true
+  max_new_tokens: 256
+  temperature: 0.0
+  do_sample: false
+
+# ----- LoRA -----
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "v_proj"
+
+# ----- SFT Training -----
+sft:
+  num_epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  warmup_steps: 100
+  max_train_samples: null  # null = use all
+  save_every_n_steps: 500
+
+# ----- DPO Training -----
+dpo:
+  num_epochs: 1
+  batch_size: 2
+  gradient_accumulation_steps: 16
+  learning_rate: 5.0e-5
+  beta: 0.1  # DPO temperature
+  max_train_samples: null
+  save_every_n_steps: 500
+  negative_strategy: "random"  # "random" | "ct" (for CT-DPO extension)
+
+# ----- Evaluation -----
+evaluation:
+  custom:
+    max_eval_samples: 500
+    object_pairs_file: null  # optional pre-computed (A, B) pairs
+    min_pmi: 0.0             # filter by PMI threshold
+  pope:
+    split: "adversarial"     # "adversarial" | "popular" | "random"
+    max_eval_samples: null
+
+# ----- PMI -----
+pmi:
+  min_count: 5        # minimum caption count for an object
+  cache_file: "outputs/pmi_cache.json"
+
+# ----- Logging -----
+logging:
+  results_file: "outputs/results.json"
+  results_csv: "outputs/results.csv"
+  qualitative_dir: "outputs/qualitative"
+  log_level: "INFO"
+
+# ----- Reproducibility -----
+seed: 42

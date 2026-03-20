@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (too large for git)
+data/coco/
+data/pope/
+
+# Outputs
+outputs/
+checkpoints/
+
+# Caches
+*.cache
+*.json.lock
+outputs/pmi_cache.json
+
+# Jupyter
+.ipynb_checkpoints/
