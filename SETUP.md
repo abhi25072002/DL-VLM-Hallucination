@@ -121,19 +121,7 @@ Open `configs/config.yaml` and verify all paths match your layout. If you follow
 Compute object co-occurrence statistics from COCO captions. This is optional but recommended — the PMI cache speeds up subsequent runs.
 
 ```bash
-python -c "
-from data.coco_loader import COCODataset
-from data.pmi import compute_npmi, save_pmi_cache
-
-coco = COCODataset(
-    image_dir='data/coco/train2017',
-    annotation_file='data/coco/annotations/instances_train2017.json',
-    caption_file='data/coco/annotations/captions_train2017.json',
-)
-npmi = compute_npmi(coco, min_count=5)
-save_pmi_cache(npmi, 'outputs/pmi_cache.json')
-print(f'Done — computed NPMI for {len(npmi)} object pairs')
-"
+python compute_pmi.py
 ```
 
 ---
