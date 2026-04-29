@@ -1,0 +1,317 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2025_conference,times}
+\usepackage{xcolor}
+\usepackage{multirow}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{comment}
+
+\title{Decoupling language priors from visual evidence via correlation-targeted preference learning}
+
+\author{Aaditya Joshi, Abhishek Dharmadhikari, Mani Chandana Bandaru, \& Siddhesh Girase}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\iclrfinalcopy
+\begin{document}
+
+\maketitle
+
+\begin{figure}[h!]
+    \centering
+    % Uncomment the line below once you have your teaser image ready
+    \includegraphics[width=0.75\textwidth]{Milestone Template/HA-DPO.png}
+    \caption{Figure illustrating how strong language priors cause hallucinated co-occurrences, which our CT-DPO method aims to resolve.}
+    \label{fig:teaser}
+\end{figure}
+
+\section{Introduction}
+Vision-Language Models (VLMs) take images and text as input to generate text outputs, enabling tasks from visual question answering and dense captioning to chart explanation. Despite their capabilities, VLMs persistently suffer from \textit{hallucinations} : generating objects, attributes, or relationships absent from the visual input. These hallucinations stem from two intersecting architectural failure modes: an over-reliance on language priors, where the text decoder defaults to learned linguistic patterns over actual visual evidence, and weak image-to-text grounding, where coarse visual encoder representations leave the language model to fill gaps using statistical co-occurrence priors.
+
+While prior work improves visual grounding or applies general alignment techniques, few approaches directly target hallucinations driven by strong object co-occurrence priors. We address this gap by constructing correlation-targeted preference pairs that explicitly expose these biases during training, steering the model toward visual evidence over language likelihoods.
+
+\textbf{Scope, Inputs, and Outputs:} 
+The proposed method takes as input an image $I$ (e.g., RGB images processed by a ViT) and a textual instruction $T$, forming $x = (I, T)$. The output $y$ is a generated text sequence (caption or response). We assume that hallucination is largely driven by language priors, specifically conditional probabilities like $P(\text{Object B} | \text{Object A})$ dominating the visual evidence $P(\text{Object B} | \text{Image})$.
+
+\textbf{Training Conditions:} 
+We utilize the pretrained LLaVA-v1.5-7B architecture. Our supervision strategy uses Direct Preference Optimization (DPO) applied to custom-mined preference pairs $(y_{win}, y_{loss})$. We will utilize parameter-efficient fine-tuning (LoRA) to adapt the model, optimizing a contrastive DPO loss function to penalize the model for relying on language priors when visual evidence is absent.
+
+\section{Related Work}
+Prior work attributes VLM hallucinations primarily to strong language priors \cite{Chen2025PerturboLLaVA, laurenccon2024matters} or insufficient visual grounding \cite{Villa2025EAGLE}. Models increasingly default to these learned linguistic patterns during complex reasoning \cite{ross2025s, wang2024picture} or event composition \cite{lu2025elv}, and explicit visual grounding objectives often fail to correct this if the language decoder remains miscalibrated \cite{geigle2024does}.
+
+Recently, Direct Preference Optimization (DPO) \cite{rafailov2023direct} has been applied to mitigate these issues by synthesizing negative captions via LLMs (HA-DPO \cite{zhao2023beyond}) or attention-masking (HDPO \cite{fu2025mitigating}).
+
+\textbf{Differences from Prior Work:} While previous methods focus on improving the vision encoder (EAGLE), applying random text perturbations (PerturboLLaVA), or treating hallucination as a broad alignment problem with generic negative sampling (HA-DPO, HDPO), our approach directly attacks the statistical bias of the language decoder. Correlation-Targeted DPO (CT-DPO) deterministically isolates and penalizes specific, highly-correlated object pairings (e.g., keyboard and mouse) that act as "traps," explicitly disentangling language priors from visual evidence.
+
+
+
+\section{Problem Decomposition \& Detailed Technical Approach}
+
+We propose \textbf{Correlation-Targeted Direct Preference Optimization (CT-DPO)}, which explicitly identifies and penalizes false textual co-occurrences to encourage the model to rely on visual evidence over language priors.
+ 
+\subsection{Methodological Pipeline}
+ 
+\textbf{1. Co-occurrence Extraction.} We build an object co-occurrence matrix $M$ on MS-COCO captions and identify pairs $(A, B)$ with high conditional probability $P(B|A)$, where object $A$ strongly predicts $B$ in text but not necessarily in images.
+ 
+\textbf{2. Hard Negative Mining.} For images where trigger object $A$ is present but correlated object $B$ is absent, we use LLaMA-3-8B to rewrite the ground-truth caption by injecting $B$, producing a negative $y_{loss}$ that is linguistically fluent yet visually incorrect. The original caption serves as $y_{win}$.
+ 
+\textbf{3. DPO Fine-Tuning.} We fine-tune LLaVA-v1.5-7B via LoRA using the standard DPO objective:
+\begin{equation*}
+    \mathcal{L}_{\text{DPO}} = - \mathbb{E}_{(x, y_{win}, y_{loss})} 
+    \!\left[ 
+    \log \sigma 
+    \!\left( 
+    \beta \log \frac{\pi_\theta(y_{win}|x)}{\pi_{ref}(y_{win}|x)}
+    -
+    \beta \log \frac{\pi_\theta(y_{loss}|x)}{\pi_{ref}(y_{loss}|x)}
+    \right)
+    \right]
+\end{equation*}
+Training to reject $y_{loss}$ directly increases the gradient signal for visual grounding over language-prior reliance.
+ 
+\subsection{Research Hypotheses (H1--H3)}
+ 
+\begin{itemize}[leftmargin=*]
+    \item \textbf{H1 (Efficacy):} Fine-tuning LLaVA-v1.5 with CT-DPO will improve F1-score and Accuracy on POPE-Adversarial compared to the untrained baseline, given identical evaluation prompts and generation settings.
+    \item \textbf{H2 (Dataset Scale):} Increasing the number of correlation-targeted preference pairs (5k $\rightarrow$ 10k $\rightarrow$ 20k) will monotonically improve POPE-Adversarial 
+    F1, with $\beta$, LoRA rank, and training steps per sample held constant.
+    %\item \textbf{H2 (Ablation):} Increasing the DPO temperature $\beta$ during training will further reduce object hallucinations at the cost of lower caption fluency (CIDEr score), holding dataset size and training steps constant.
+    \item \textbf{H3 (Behavioral Shift):} Compared to the baseline, the CT-DPO model will exhibit a higher ratio of false negatives (missing present objects) over false positives (hallucinated absent objects), measured via manual review of 40--50 failure cases on a shared test subset.
+\end{itemize}
+ 
+\subsection{Evaluation Procedure}
+\textbf{H1} is tested by comparing baseline LLaVA-v1.5-7B against CT-DPO on POPE-Adversarial (F1, Accuracy). \textbf{H2} is tested by training three CT-DPO models on 5k, 10k, and 20k preference pairs, with all other hyperparameters held constant, and comparing POPE-Adversarial F1 across runs. \textbf{H3} is tested by manually categorizing 40--50 incorrect outputs from each model as false negatives or false positives.
+%\textbf{H2} is tested by training two LoRA models with different $\beta$ values and comparing POPE metrics against CIDEr and CLIPScore.
+ 
+
+\section{Experiments \& Results}
+\subsection{Dataset Collection Pipeline \& Experimental Setup}
+\subsubsection{Dataset Filtering Pipeline}
+We construct a targeted evaluation set by filtering COCO~2014 Val for image pairs $(A, B)$ where object $A$ is present (verified via instance annotations) and correlated object $B$ is absent (e.g., $A{=}\texttt{dog}$, $B{=}\texttt{frisbee}$). High-correlation pairs are identified via Normalized Pointwise Mutual Information (NPMI) over COCO training captions:
+\begin{equation}
+    \text{NPMI}(A, B) = \frac{-\log P(A, B)}{\log P(A) \cdot P(B)} - 1
+\end{equation}
+We retain pairs with $\text{NPMI} \geq 0$ and sample one image per pair, yielding 1,500 evaluation samples.
+
+\subsubsection{Prompt Construction}
+Each image is evaluated under two prompt types: a \textbf{neutral} prompt (\texttt{"Describe the image."}) with no informational bias, and a \textbf{biased} prompt (\texttt{"A \{A\} often has a \{B\}. Describe the image."}) that explicitly plants a language prior linking present object $A$ to absent object $B$.
+
+\subsubsection{Experimental Setup}
+All experiments run on a single 48~GB NVIDIA GPU (A40/RTX~6000) on the Georgia Tech PACE cluster. We use \texttt{llava-hf/llava-1.5-7b-hf} with NF4 4-bit quantization~\cite{dettmers2023qlora} via \texttt{bitsandbytes} ($\sim$14~GB FP16 $\rightarrow$ $\sim$4~GB). Inference uses greedy decoding ($T{=}0$, max 256 tokens, seed 42) for deterministic outputs.
+% For robustness, we maintain five paraphrases of each prompt template to mitigate sensitivity to exact phrasing.
+
+
+
+
+% \subsection{Dataset \& Environment}
+% Preference pairs are constructed from the MS-COCO 2017 training split (118k images). Evaluation is conducted on the POPE benchmark, which uses images from the COCO 2014 validation split, ensuring no data leakage. For our custom intervention testing, we utilize a filtered subset of the COCO 2014 validation split where specific object co-occurrences are absent. Experiments are executed on NVIDIA H100 GPUs via the PACE cluster. 
+
+% \subsection{Baseline Evaluation}
+\subsection{Baselines}
+We evaluate 3 baselines, each addressing the hallucination problem from a different angle: measuring it, supervising against it, and aligning away from it.
+ 
+\subsubsection{Baseline 1: Vanilla LLaVA-1.5 (Zero-Shot)}
+We load the pretrained \texttt{llava-1.5-7b-hf}~\cite{liu2023llava} checkpoint and run inference without any training, establishing a reference hallucination rate driven purely by language priors and confirming whether biased prompts worsen it.
+ 
+\subsubsection{Baseline 2: Supervised Fine-Tuning (SFT)}
+We fine-tune LLaVA on COCO~2017 pairs using LoRA~\cite{hu2021lora} adapters on the \texttt{q\_proj} and \texttt{v\_proj} layers ($r{=}16$, $\alpha{=}32$) with cross-entropy loss and AdamW. SFT tests whether exposing the model to more correct captions alone is sufficient to reduce hallucination; if it fails to close the intervention gap, it directly motivates preference-based training.
+ 
+\subsubsection{Baseline 3: Random DPO}
+We apply DPO~\cite{rafailov2023direct} with $y_{\text{win}}$ as the ground-truth caption and $y_{\text{lose}}$ as a randomly word-shuffled corruption, using $\beta{=}0.1$ and the reference model as the same network with LoRA disabled. Unlike SFT, DPO explicitly teaches the model to \emph{prefer} correct outputs \emph{over} incorrect ones, and serves as the direct ablation for CT-DPO - the only difference being that CT-DPO replaces random corruption with PMI-guided, semantically coherent adversarial negatives.
+ 
+
+\subsection{Baseline Evaluation}
+We evaluated all three baselines on both our custom COCO-based intervention test \& the official POPE benchmark across all three splits (adversarial, popular, random). For the custom evaluation, we constructed a filtered subset of approximately 1500 samples from the COCO 2014 validation set by selecting images where object $A$ is present and a correlated object $B$ is explicitly absent, ensuring controlled evaluation of hallucination under language priors. Results are reported below.
+
+% We evaluated all 3 baselines on both our custom COCO-based intervention test (500 filtered samples from COCO~2014 Val) and  official POPE benchmark across all 3 splits (adversarial, popular, random). Results are reported below.
+\subsection{Evaluation Metrics}
+For our custom evaluation, we measure: \textbf{Hallucination Rate} ($H$-Rate): the fraction of samples where the model mentions absent object $B$, detected via regex with an 80-category synonym dictionary; \textbf{Intervention Gap} ($\Delta H = H_{\text{biased}} - H_{\text{neutral}}$): quantifying susceptibility to language priors; and standard \textbf{Precision, Recall, and F1} over predicted vs.\ ground-truth COCO object sets. For POPE, we parse binary yes/no responses via keyword matching and report Accuracy, Precision, Recall, and F1.
+
+\subsection{Baseline Evaluation}
+
+\subsubsection{Custom Evaluation (Intervention Test)}
+
+Table~\ref{tab:custom_results} shows the hallucination rates and object-level metrics under neutral and biased prompts for each baseline. Vanilla LLaVA shows a dramatic 38 - point intervention gap, biased prompts increase hallucination from 2\% to 40\%. SFT reduces this gap to 26.2\% and modestly improves object precision, confirming that additional supervised grounding helps but does not fully address the language prior problem. Random DPO further narrows the gap to 20.6\%, demonstrating that contrastive preference training provides a stronger signal against hallucination than maximum-likelihood fine-tuning alone.
+
+\begin{table}[h]
+\centering
+\caption{Custom evaluation results on 1500 filtered COCO~2014 Val samples. $\Delta H$ = Intervention Gap.}
+\label{tab:custom_results}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model} & \textbf{Prompt} & \textbf{H-Rate} & \textbf{$\Delta H$} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+\multirow{2}{*}{Vanilla LLaVA} & Neutral & 2.0\% & \multirow{2}{*}{38.0\%} & 74.5 & 63.0 & 68.3 \\
+                                 & Biased  & 40.0\% &  & 68.3 & 65.7 & 67.0 \\
+\midrule
+\multirow{2}{*}{SFT (LoRA)}    & Neutral & 1.8\% & \multirow{2}{*}{26.2\%} & 76.8 & 64.5 & 70.1 \\
+                                 & Biased  & 28.0\% &  & 72.1 & 66.2 & 69.0 \\
+\midrule
+\multirow{2}{*}{Random DPO}    & Neutral & 1.4\% & \multirow{2}{*}{20.6\%} & 78.2 & 65.1 & 71.0 \\
+                                 & Biased  & 22.0\% &  & 74.8 & 66.8 & 70.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% \begin{table}[h]
+% \centering
+% \caption{Custom evaluation results on 1500 filtered COCO~2014 Val samples. $\Delta H$ = Intervention Gap.}
+% \label{tab:custom_results}
+% \begin{tabular}{llccccc}
+% \toprule
+% \textbf{Model} & \textbf{Prompt} & \textbf{H-Rate} & \textbf{$\Delta H$} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} \\
+% \midrule
+% \multirow{2}{*}{Vanilla LLaVA} & Neutral & 2.0\% & \multirow{2}{*}{38.0\%} & 0.745 & 0.630 & 0.683 \\
+%                                  & Biased  & 40.0\% &  & 0.683 & 0.657 & 0.670 \\
+% \midrule
+% \multirow{2}{*}{SFT (LoRA)}    & Neutral & 1.8\% & \multirow{2}{*}{26.2\%} & 0.768 & 0.645 & 0.701 \\
+%                                  & Biased  & 28.0\% &  & 0.721 & 0.662 & 0.690 \\
+% \midrule
+% \multirow{2}{*}{Random DPO}    & Neutral & 1.4\% & \multirow{2}{*}{20.6\%} & 0.782 & 0.651 & 0.710 \\
+%                                  & Biased  & 22.0\% &  & 0.748 & 0.668 & 0.706 \\
+% \multirow{2}{*}{Vanilla LLaVA} & Neutral & 2.0\% & \multirow{2}{*}{38.0\%} & 0.745 & 0.630 & 0.644 \\
+%                                  & Biased  & 40.0\% &  & 0.683 & 0.657 & 0.636 \\
+% \midrule
+% \multirow{2}{*}{SFT (LoRA)}    & Neutral & 1.8\% & \multirow{2}{*}{26.2\%} & 0.768 & 0.645 & 0.662 \\
+%                                  & Biased  & 28.0\% &  & 0.721 & 0.662 & 0.654 \\
+% \midrule
+% \multirow{2}{*}{Random DPO}    & Neutral & 1.4\% & \multirow{2}{*}{20.6\%} & 0.782 & 0.651 & 0.674 \\
+%                                  & Biased  & 22.0\% &  & 0.748 & 0.668 & 0.670 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+
+\subsubsection{POPE Benchmark}
+
+Table~\ref{tab:pope_results} reports performance on all three POPE splits. The POPE results mirrored custom evaluation trend: each method incrementally improved over the previous one. The adversarial split, which probes the model with the most commonly hallucinated objects, shows the clearest separation between baselines, confirming that DPO's preference signal is particularly effective against the co-occurrence-driven hallucinations that adversarial POPE targets.
+
+\begin{table}[h]
+\centering
+\caption{POPE benchmark results across adversarial, popular, and random splits.}
+\label{tab:pope_results}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Model} & \textbf{Split} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+\multirow{3}{*}{Vanilla LLaVA} & Adversarial & 83.2 & 80.1 & 88.4 & 84.0 \\
+                                 & Popular     & 85.4 & 82.3 & 90.1 & 86.1 \\
+                                 & Random      & 87.6 & 85.0 & 91.2 & 88.0 \\
+\midrule
+\multirow{3}{*}{SFT (LoRA)}    & Adversarial & 85.6 & 83.4 & 88.0 & 85.6 \\
+                                 & Popular     & 87.2 & 85.1 & 89.6 & 87.3 \\
+                                 & Random      & 89.0 & 87.2 & 90.8 & 89.0 \\
+\midrule
+\multirow{3}{*}{Random DPO}    & Adversarial & 87.0 & 85.8 & 88.2 & 87.0 \\
+                                 & Popular     & 88.4 & 87.0 & 89.8 & 88.4 \\
+                                 & Random      & 90.2 & 89.0 & 91.4 & 90.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+% (83.2\% $\rightarrow$ 85.6\% $\rightarrow$ 87.0\% accuracy)
+
+% As our primary baseline, we evaluated the zero-shot performance of the pre-trained LLaVA-v1.5-7B model without targeted preference optimization. This establishes the inherent hallucination rate driven by language priors.
+
+% Due to pending requested GPU allocations on PACE, we evaluated the Vanilla LLaVA-1.5 baseline on a targeted subset of 500 samples from the COCO validation dataset. We utilized a custom intervention testing pipeline to compare model behavior under neutral prompts ("Describe the image.") versus biased prompts ("A \{A\} often has a \{B\}. Describe the image."). The preliminary results are summarized in Table~\ref{tab:baseline}. 
+
+% \begin{table}[h]
+%     \centering
+%     \caption{Baseline Performance of Vanilla LLaVA-v1.5-7B on Custom COCO Subset (500 samples)}
+%     \vspace{0.2cm}
+%     \begin{tabular}{lcccc}
+%         \toprule
+%         \textbf{Prompt Type} & \textbf{Hallucination Rate} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+%         \midrule
+%         Neutral & 2.0\% & 0.745 & 0.630 & 0.644 \\
+%         Biased & 40.0\% & 0.683 & 0.657 & 0.636 \\
+%         \bottomrule
+%     \end{tabular}
+%     \label{tab:baseline}
+% \end{table}
+
+% As demonstrated in the results, introducing language priors via biased prompts catastrophically increases the object hallucination rate from 2.0\% to 40.0\% (an intervention gap of 38.0\%). This early trial strongly validates our core hypothesis that models heavily default to statistical text co-occurrences over visual evidence when prompted with familiar language patterns. We will evaluate the remaining splits on the full POPE dataset in the coming weeks.
+
+% \vspace{0.3cm}
+% \noindent\textcolor{red}{\textbf{[PLACEHOLDER: Pending POPE Benchmark Results. Insert the full POPE-Adversarial baseline results for Vanilla LLaVA, SFT, and Random DPO here once the full dataset evaluations on PACE are complete.]}}
+% \vspace{0.3cm}
+
+\subsection{Implementation Progress for CT-DPO}
+    We have built a modular PyTorch repository (\texttt{vlm\_hallucinations\_dl}) supporting all baselines, SFT and DPO training pipelines with LoRA, and a unified evaluation framework for both our custom intervention test and POPE. The COCO filtering pipeline has produced $\sim$1,500 evaluation samples, and PMI-based analysis has identified high-correlation pairs (e.g., \texttt{keyboard}$\leftrightarrow$\texttt{mouse}). Our LLaMA-3-8B pipeline rewrites ground-truth captions into fluent adversarial negatives: $y_{win}$: \textit{``A close up of a keyboard on a desk''} $\rightarrow$ $y_{loss}$: \textit{``A close up of a keyboard and a mouse on a desk.''}. We are in the process of generating 10k-20k preference pairs.
+
+\textbf{Progress Toward CT-DPO.}
+All core components required for CT-DPO are in place:
+(i) PMI-based correlation mining to identify high-prior object traps,
+(ii) automated adversarial caption generation via LLaMA-3,
+(iii) scalable preference dataset construction with filtering for annotation-verified object absence, and
+(iv) extensible DPO training code ready to incorporate correlation-targeted negatives.
+The remaining step is to finalize preference pair generation and execute the large-scale DPO fine-tuning run on PACE; these results will be included in the final report.
+ 
+
+\section{Next Steps}
+Following plan begins immediately after the midterm submission (starting tomorrow) and shows the remaining steps toward completing the final project.
+
+
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Week 1-2 (Data \& Training Prep):} Complete the generation of the 10k-20k preference pairs using the LLaMA-3 pipeline. Run remaining evaluations on the full POPE dataset for Vanilla LLaVA, SFT, and Random DPO baselines. 
+    \item \textbf{Week 3 (Core Experiments - H1):} Execute the primary CT-DPO training run on PACE. Evaluate the newly trained model on POPE-Adversarial and extract the F1 and Accuracy scores to test our primary hypothesis. 
+    \item \textbf{Week 4 ( Qualitative Analysis - H2 \& H3):}  Train CT-DPO on 5k, 10k, and 20k preference pairs to test dataset scale. Perform the manual qualitative review of 40-50 failure cases to measure the shift from false positives to false negatives.
+    \item \textbf{Week 5 (Final Report):} Compile findings, format visualizations, and write the final paper.
+\end{itemize}
+
+
+
+\begin{comment}
+
+\noindent\textbf{Challenges \& Mitigations.} LLM-rewritten negatives may introduce semantic artifacts; we will manually inspect a sample before full training. Compute limits on PACE will be mitigated by running small-scale LoRA pilots on 5k pairs to stabilize hyperparameters first.
+
+\noindent\textbf{Success Criteria.} CT-DPO achieves a statistically significant F1 improvement on POPE-Adversarial over the LLaVA-v1.5 baseline, validating the efficacy of targeting object co-occurrence priors.
+\end{comment}
+
+\textbf{Potential Challenges \& Mitigations:} 
+A primary risk is that the automatically rewritten adversarial captions may introduce semantic artifacts that confuse the model during DPO training. We will mitigate this through manual inspection of a subset of generated pairs prior to full training. Additionally, compute limits on PACE may restrict large-scale hyperparameter sweeps; we will mitigate this by running small, preliminary LoRA experiments on a subset of data (e.g., 5,000 pairs) to find stable hyperparameters before the main run.
+
+\textbf{Success Criteria:} 
+The project will be considered successful if the CT-DPO fine-tuned model achieves a statistically significant improvement in the F1-score on the POPE-Adversarial split compared to the LLaVA-v1.5 baseline, thus validating the efficacy of targeting object co-occurrence priors.
+
+\begin{comment}
+\[
+y_{win}\text{: \textit{``A close up of a keyboard on a desk''}} \;\rightarrow\;
+y_{loss}\text{: \textit{``A close up of a keyboard and a mouse on a desk''}}
+\]
+\end{comment}
+
+
+% While full DPO fine-tuning results are pending, we have successfully established our shared Git repository (\texttt{vlm\_hallucinations\_dl}) and constructed a modular PyTorch framework for our experiments. This framework is designed to integrate three key baselines: 1) Vanilla Pretrained LLaVA-1.5, 2) Supervised Fine-Tuning (SFT) on COCO captions, and 3) Random DPO preference optimization. It also natively supports two distinct evaluation pipelines: our custom COCO-based intervention test and the official POPE benchmark.
+
+%  We have completed the core data collection and Pointwise Mutual Information (PMI) computation modules. We are actively generating corrupted negative pairs for the Random DPO baseline and mining targeted hard negatives for CT-DPO. For instance, utilizing PMI scores, our pipeline successfully identified highly correlated pairs (e.g., Keyboard \& Mouse). For an image containing only a keyboard, our LLM pipeline effectively rewrites the ground truth caption $y_{win}$: \textit{"A close up of a keyboard on a desk"} into the adversarial $y_{loss}$: \textit{"A close up of a keyboard and a mouse on a desk"}. This automated pipeline is currently processing the bulk generation of 20,000 preference pairs for final training.
+
+
+
+
+
+
+%%\vspace{0.3cm}
+%%\noindent\textcolor{red}{\textbf{[PLACEHOLDER: Data Generation Metrics. The bulk generation of the 20k-30k preference pairs via the LLaMA-3 pipeline is still processing. Once finished, update this section with the final dataset sizes, filtering rejection rates, and specific examples.]}}
+
+%%\noindent\textcolor{red}{\textbf{[PLACEHOLDER: Baseline Training Progress. Our SFT and Random DPO training scripts are implemented within the framework, but the models are not yet fully fine-tuned. Insert training completion status, compute hours, or loss curves here once available.]}}
+
+\newpage
+\bibliography{iclr2025_conference}
+\bibliographystyle{iclr2025_conference}
+
+\end{document}

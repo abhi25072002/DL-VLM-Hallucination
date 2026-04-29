@@ -47,14 +47,41 @@ Examples:
     parser.add_argument(
         "--mode",
         required=True,
-        choices=["baseline", "intervention", "pope"],
-        help="Execution mode: baseline (train+eval), intervention (custom eval), pope (benchmark)",
+        choices=["baseline", "intervention", "pope", "ct_dpo", "h2_scale", "h3_analysis", "visualize"],
+        help=(
+            "Execution mode:\n"
+            "  baseline     — train Vanilla + SFT + Random DPO, then evaluate\n"
+            "  intervention — neutral vs biased prompt gap test\n"
+            "  pope         — POPE benchmark evaluation\n"
+            "  ct_dpo       — H1: train CT-DPO and compare with baselines\n"
+            "  h2_scale     — H2: dataset scale experiment (5k/10k/20k pairs)\n"
+            "  h3_analysis  — H3: FP/FN behavioral shift analysis\n"
+            "  visualize    — generate all paper figures"
+        ),
     )
     parser.add_argument(
         "--model",
         default=None,
-        choices=["vanilla", "sft", "random_dpo"],
+        choices=["vanilla", "sft", "random_dpo", "ct_dpo"],
         help="Specific model to evaluate (default: run all)",
+    )
+    parser.add_argument(
+        "--pairs_file",
+        default=None,
+        help="Path to CT preference pairs JSON (used with --mode ct_dpo / h2_scale)",
+    )
+    parser.add_argument(
+        "--sizes",
+        nargs="+",
+        type=int,
+        default=None,
+        help="Dataset sizes for H2 scale experiment (e.g. --sizes 5000 10000 20000)",
+    )
+    parser.add_argument(
+        "--n_samples",
+        type=int,
+        default=50,
+        help="POPE samples per model for H3 analysis (default: 50)",
     )
     parser.add_argument(
         "--config",
@@ -104,6 +131,34 @@ Examples:
             run_pope_eval(config, args.model, args.adapter, args.split)
         else:
             run_pope_main(args.config)
+
+    elif args.mode == "ct_dpo":
+        from experiments.run_ct_dpo import main as run_ct_dpo_main
+
+        run_ct_dpo_main(
+            config_path=args.config,
+            pairs_file=args.pairs_file,
+            pope_split=args.split,
+        )
+
+    elif args.mode == "h2_scale":
+        from experiments.run_h2_scale import main as run_h2_main
+
+        run_h2_main(
+            config_path=args.config,
+            pairs_file=args.pairs_file,
+            sizes=args.sizes,
+        )
+
+    elif args.mode == "h3_analysis":
+        from experiments.run_h3_analysis import main as run_h3_main
+
+        run_h3_main(config_path=args.config, n_samples=args.n_samples)
+
+    elif args.mode == "visualize":
+        from visualization.plot_results import main as run_viz_main
+
+        run_viz_main()
 
 
 if __name__ == "__main__":

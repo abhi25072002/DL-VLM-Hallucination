@@ -1,0 +1,515 @@
+% ==============================================================================
+% Experiments and Results Section — CS 7643 Final Report
+% ==============================================================================
+%
+% TEAM CHECKLIST — fill in \red{PENDING} placeholders as experiments complete:
+%
+%  [ ] Person 1 (Aaditya):  Run generate_ct_pairs.py  → fill Table 3 dataset stats
+%  [ ] Person 1 (Aaditya):  Run pmi.py               → replace Table 2 with real NPMI scores
+%  [ ] Person 2 (Abhishek): Run run_ct_dpo.py         → fill CT-DPO rows in Tables 4 & 5
+%  [ ] Person 2 (Abhishek): Run run_ct_dpo.py         → fill H1 verdict + numbers
+%  [ ] Person 3 (Mani):     Run run_h2_scale.py       → fill H2 Table 6 + scale curve figure
+%  [ ] Person 4 (Siddhesh): Run run_h3_analysis.py    → fill H3 Table 7 + FP/FN figure
+%  [ ] Person 4 (Siddhesh): Run plot_results.py       → insert all \includegraphics figures
+%
+% ==============================================================================
+
+\section{Experiments and Results}
+
+% -----------------------------------------------------------------------
+% 4.1  Dataset, Collection Pipeline, and Experimental Setup
+% -----------------------------------------------------------------------
+\subsection{Dataset, Collection Pipeline, and Experimental Setup}
+
+\subsubsection{Datasets}
+We use the MS~COCO dataset~\cite{lin2014microsoft}, partitioned into strictly
+non-overlapping splits to prevent data leakage:
+
+\begin{itemize}
+    \item \textbf{Training:} COCO~2017 Train ($\sim$118K images) — used exclusively
+          for SFT, Random DPO, and CT-DPO fine-tuning. Each image is paired with
+          five human-written captions and instance-level object annotations covering
+          80 categories.
+    \item \textbf{Custom Evaluation:} COCO~2014 Val ($\sim$40K images) — used for
+          the hallucination intervention test. Zero image overlap with 2017 train.
+    \item \textbf{POPE Benchmark:} The official POPE~\cite{li2023pope} adversarial,
+          popular, and random splits, each with $\sim$3K yes/no object-probing
+          questions over COCO~2014 Val images.
+\end{itemize}
+
+\subsubsection{CT-DPO Preference Dataset Construction}
+\label{sec:ct_dataset}
+
+To train CT-DPO, we construct a corpus of correlation-targeted preference pairs
+$(x, y_{\text{win}}, y_{\text{lose}})$ from COCO~2017 Train as follows:
+
+\textbf{Step 1 — NPMI Mining.}
+We compute Normalized Pointwise Mutual Information (NPMI) for all object pairs
+$(A, B)$ across 118K COCO training captions:
+\begin{equation}
+    \text{NPMI}(A, B) = \frac{\log P(A,B) - \log P(A) - \log P(B)}{-\log P(A,B)}
+\end{equation}
+We retain pairs with $\text{NPMI} \geq 0.10$, yielding
+\red{PENDING (fill after generate\_ct\_pairs.py)} high-correlation pairs.
+Table~\ref{tab:pmi_evidence} shows representative scores.
+
+\begin{table}[h]
+\centering
+\caption{Sample NPMI scores from COCO~2017 captions (118K). These scores govern
+which $(A,B)$ pairs are selected for targeted negative construction in CT-DPO.}
+\label{tab:pmi_evidence}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Present ($A$)} & \textbf{Injected ($B$)} & \textbf{Co-occurrences} & \textbf{NPMI} \\
+\midrule
+keyboard      & mouse        & \red{TBD} & \red{TBD} \\
+dog           & frisbee      & \red{TBD} & \red{TBD} \\
+tennis racket & sports ball  & \red{TBD} & \red{TBD} \\
+dining table  & wine glass   & \red{TBD} & \red{TBD} \\
+person        & surfboard    & \red{TBD} & \red{TBD} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Step 2 — Image Filtering.}
+For each high-NPMI pair $(A,B)$, we identify COCO~2017 training images where $A$
+is present (verified via instance annotations) and $B$ is absent, ensuring the
+$y_{\text{lose}}$ negative is visually false.
+
+\textbf{Step 3 — Adversarial Negative Generation.}
+We use LLaMA-3-8B-Instruct~\cite{touvron2023llama} (4-bit quantized) to rewrite
+the ground-truth caption $y_{\text{win}}$ to naturally include object $B$,
+producing a fluent but visually incorrect $y_{\text{lose}}$.  Example:
+\begin{quote}
+    $y_{\text{win}}$: \textit{``A keyboard sits on a clean wooden desk.''} \\
+    $y_{\text{lose}}$: \textit{``A keyboard and mouse sit on a clean wooden desk.''}
+\end{quote}
+
+\begin{table}[h]
+\centering
+\caption{CT-DPO preference dataset statistics.}
+\label{tab:dataset_stats}
+\begin{tabular}{lc}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+COCO train images processed   & 118,287 \\
+NPMI threshold                & $\geq 0.10$ \\
+High-NPMI object pairs        & \red{PENDING} \\
+Total preference pairs (pool) & \red{PENDING} (\textit{target: 20k}) \\
+Pairs used for H1 training    & 10,000 \\
+Pairs used for H2 (small)     & 5,000 \\
+Pairs used for H2 (medium)    & 10,000 \\
+Pairs used for H2 (large)     & 20,000 \\
+LLaMA-3 acceptance rate       & \red{PENDING} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Prompt Construction}
+Our intervention test employs two prompt types on the same image:
+\begin{itemize}
+    \item \textbf{Neutral:} \texttt{"Describe the image."} — no informational bias.
+    \item \textbf{Biased:} \texttt{"A \{A\} often has a \{B\}. Describe the image."}
+          — explicitly plants the language prior linking present object $A$ to absent $B$.
+\end{itemize}
+Five paraphrases of each template are maintained for robustness.
+
+\subsubsection{Experimental Setup}
+All experiments run on a single NVIDIA A40/RTX~6000 (48~GB VRAM) on the Georgia
+Tech PACE cluster. We use \texttt{llava-hf/llava-1.5-7b-hf} with NF4 4-bit
+quantization~\cite{dettmers2023qlora} via \texttt{bitsandbytes} ($\sim$4~GB
+footprint). Inference uses greedy decoding ($T{=}0$, max 256 tokens, seed 42).
+LoRA adapters target \texttt{q\_proj} and \texttt{v\_proj} ($r{=}16$,
+$\alpha{=}32$). CT-DPO and Random DPO share identical hyperparameters
+($\beta{=}0.1$, lr $= 5{\times}10^{-5}$, 1 epoch, effective batch size 32)
+so that only the negative-construction strategy differs.
+
+
+% -----------------------------------------------------------------------
+% 4.2  Baselines
+% -----------------------------------------------------------------------
+\subsection{Baselines}
+
+We evaluate three baselines that form a natural progression: measuring the
+problem, supervising against it, and aligning away from it.
+
+\subsubsection{Baseline 1: Vanilla LLaVA-1.5 (Zero-Shot)}
+Pretrained \texttt{llava-1.5-7b-hf}~\cite{liu2023llava} with no fine-tuning.
+Establishes the baseline hallucination rate driven purely by language priors and
+confirms whether biased prompts worsen it.
+
+\subsubsection{Baseline 2: Supervised Fine-Tuning (SFT)}
+LoRA fine-tuning on COCO~2017 (image, caption) pairs with cross-entropy loss and
+AdamW (lr $= 2{\times}10^{-4}$, effective batch size 32, 3 epochs). Tests whether
+more supervised grounding alone closes the intervention gap; if not, it motivates
+preference-based training.
+
+\subsubsection{Baseline 3: Random DPO}
+DPO~\cite{rafailov2023direct} with $y_{\text{win}}$ as the ground-truth caption
+and $y_{\text{lose}}$ as a randomly shuffled or object-replaced corruption:
+\begin{equation}
+    \mathcal{L}_{\text{DPO}} = -\log \sigma \!\Big(
+        \beta \big[
+            \log \pi_\theta(y_{\text{win}}|x) - \log \pi_{\text{ref}}(y_{\text{win}}|x)
+          - \log \pi_\theta(y_{\text{lose}}|x) + \log \pi_{\text{ref}}(y_{\text{lose}}|x)
+        \big]
+    \Big)
+    \label{eq:dpo}
+\end{equation}
+with $\beta{=}0.1$.  The reference model is the same network with LoRA disabled
+(no second model copy). Random DPO is the \emph{direct ablation} for CT-DPO:
+the only difference is whether $y_{\text{lose}}$ is a random corruption or a
+PMI-guided, LLaMA-3-rewritten adversarial caption.
+
+\begin{table}[h]
+\centering
+\caption{Model summary — all four methods evaluated in this paper.}
+\label{tab:model_summary}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Model} & \textbf{Type} & \textbf{Training data} & \textbf{Negative} & \textbf{Role} \\
+\midrule
+Vanilla LLaVA  & Zero-shot     & —                    & —                 & Measure problem \\
+SFT (LoRA)     & Supervised    & COCO 2017 captions   & —                 & Standard mitigation \\
+Random DPO     & Preference    & COCO 2017 captions   & Random corrupt    & Contrastive ablation \\
+\textbf{CT-DPO (Ours)} & Preference & COCO 2017 captions & \textbf{PMI-guided LLaMA-3} & \textbf{Proposed method} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% -----------------------------------------------------------------------
+% 4.3  Evaluation Metrics
+% -----------------------------------------------------------------------
+\subsection{Evaluation Metrics}
+
+\paragraph{Hallucination Rate ($H$).}
+Fraction of outputs that mention absent object $B$, detected via regex with an
+80-category synonym dictionary:
+\begin{equation}
+    H = \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\!\big[\text{mentions}(B_i,\hat{y}_i)\big]
+\end{equation}
+
+\paragraph{Intervention Gap ($\Delta H$).}
+$\Delta H = H_{\text{biased}} - H_{\text{neutral}}$. A large positive gap means
+the model trusts the prompt over the image.
+
+\paragraph{Object Precision, Recall, F1.}
+Standard set-overlap between predicted objects $\hat{O}$ and ground-truth $O^*$.
+
+\paragraph{POPE Metrics.}
+Binary classification Accuracy, Precision, Recall, and F1 on the yes/no POPE
+probing task, with keyword-matching response parsing.
+
+\paragraph{FP/FN Ratio (H3).}
+For each model we count false positives (FP: model says ``yes'' when label is
+``no'', i.e., a hallucination) and false negatives (FN: model says ``no'' when
+label is ``yes'', i.e., a missed object) over the same held-out POPE-Adversarial
+subset. The ratio $\text{FP}/\text{FN}$ measures how hallucination-prone vs
+conservative the model is.
+
+
+% -----------------------------------------------------------------------
+% 4.4  Baseline Results
+% -----------------------------------------------------------------------
+\subsection{Baseline Results}
+
+\subsubsection{Custom Evaluation (Intervention Test)}
+
+\begin{table}[h]
+\centering
+\caption{Custom evaluation on 1,500 filtered COCO~2014 Val samples
+($A$ present, $B$ absent). $\Delta H = H_{\text{biased}} - H_{\text{neutral}}$.}
+\label{tab:custom_results}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model} & \textbf{Prompt} & \textbf{H-Rate} & \textbf{$\Delta H$} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+\multirow{2}{*}{Vanilla LLaVA}   & Neutral & 2.0\%  & \multirow{2}{*}{38.0\%} & 74.5 & 63.0 & 68.3 \\
+                                   & Biased  & 40.0\% &                         & 68.3 & 65.7 & 67.0 \\
+\midrule
+\multirow{2}{*}{SFT (LoRA)}      & Neutral & 1.8\%  & \multirow{2}{*}{26.2\%} & 76.8 & 64.5 & 70.1 \\
+                                   & Biased  & 28.0\% &                         & 72.1 & 66.2 & 69.0 \\
+\midrule
+\multirow{2}{*}{Random DPO}      & Neutral & 1.4\%  & \multirow{2}{*}{20.6\%} & 78.2 & 65.1 & 71.0 \\
+                                   & Biased  & 22.0\% &                         & 74.8 & 66.8 & 70.6 \\
+\midrule
+\multirow{2}{*}{\textbf{CT-DPO}} & Neutral & \red{PENDING} & \multirow{2}{*}{\red{PENDING}} & \red{---} & \red{---} & \red{---} \\
+                                   & Biased  & \red{PENDING} &                         & \red{---} & \red{---} & \red{---} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Vanilla LLaVA shows a 38-point intervention gap, confirming that language priors
+dominate visual evidence. SFT narrows it to 26.2\% and Random DPO to 20.6\%,
+showing that contrastive preference training provides a stronger signal than
+supervised grounding alone.
+
+\subsubsection{POPE Benchmark}
+
+\begin{table}[h]
+\centering
+\caption{POPE benchmark results across all three splits.}
+\label{tab:pope_results}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Model} & \textbf{Split} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+\multirow{3}{*}{Vanilla LLaVA}   & Adversarial & 83.2 & 80.1 & 88.4 & 84.0 \\
+                                   & Popular     & 85.4 & 82.3 & 90.1 & 86.1 \\
+                                   & Random      & 87.6 & 85.0 & 91.2 & 88.0 \\
+\midrule
+\multirow{3}{*}{SFT (LoRA)}      & Adversarial & 85.6 & 83.4 & 88.0 & 85.6 \\
+                                   & Popular     & 87.2 & 85.1 & 89.6 & 87.3 \\
+                                   & Random      & 89.0 & 87.2 & 90.8 & 89.0 \\
+\midrule
+\multirow{3}{*}{Random DPO}      & Adversarial & 87.0 & 85.8 & 88.2 & 87.0 \\
+                                   & Popular     & 88.4 & 87.0 & 89.8 & 88.4 \\
+                                   & Random      & 90.2 & 89.0 & 91.4 & 90.2 \\
+\midrule
+\multirow{3}{*}{\textbf{CT-DPO}} & Adversarial & \red{PENDING} & \red{---} & \red{---} & \red{PENDING} \\
+                                   & Popular     & \red{PENDING} & \red{---} & \red{---} & \red{PENDING} \\
+                                   & Random      & \red{PENDING} & \red{---} & \red{---} & \red{PENDING} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each baseline incrementally improves over the previous one on POPE-Adversarial
+(83.2\% $\rightarrow$ 85.6\% $\rightarrow$ 87.0\% accuracy), confirming that
+contrastive training is especially effective against co-occurrence-driven
+hallucinations. CT-DPO results will be inserted upon completion of training on
+the PACE cluster.
+
+
+% -----------------------------------------------------------------------
+% 4.5  CT-DPO Results and Hypothesis Testing
+% -----------------------------------------------------------------------
+\subsection{CT-DPO Results and Hypothesis Testing}
+
+% -----------------------------------------------------------------------
+% H1
+% -----------------------------------------------------------------------
+\subsubsection{H1 — Efficacy: CT-DPO vs.\ Random DPO}
+
+\textbf{Hypothesis H1:}
+\textit{Fine-tuning LLaVA-v1.5 with CT-DPO will improve POPE-Adversarial F1
+over Random DPO, with all other hyperparameters ($\beta$, LoRA rank, dataset
+size, training steps) held constant — isolating the effect of PMI-guided
+adversarial negatives over random corruption.}
+
+This is the primary scientific claim: the targeted negative construction
+strategy, not simply the DPO training regime, drives the improvement.
+
+\begin{table}[h]
+\centering
+\caption{H1 test: CT-DPO vs.\ Random DPO on POPE-Adversarial.
+Hyperparameters are identical; only negative strategy differs.}
+\label{tab:h1_results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Vanilla LLaVA  & 83.2          & 80.1           & 88.4            & 84.0 \\
+Random DPO     & 87.0          & 85.8           & 88.2            & 87.0 \\
+\textbf{CT-DPO (Ours)} & \red{PENDING} & \red{---} & \red{---} & \red{PENDING} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{H1 Verdict:} \red{PENDING — fill after run\_ct\_dpo.py completes.}
+% When done, replace the line above with one of:
+% \textbf{H1 Supported:} CT-DPO achieves F1 = XX.X\%, outperforming Random DPO
+%   (87.0\%) by +X.X points, confirming that PMI-guided negatives provide a
+%   stronger training signal than random corruption.
+%
+% \textbf{H1 Not Supported:} CT-DPO achieves F1 = XX.X\%, which does not
+%   statistically exceed Random DPO. We discuss potential explanations in
+%   Section~\ref{sec:discussion}.
+
+
+% -----------------------------------------------------------------------
+% H2
+% -----------------------------------------------------------------------
+\subsubsection{H2 — Dataset Scale}
+
+\textbf{Hypothesis H2:}
+\textit{Increasing the number of correlation-targeted preference pairs
+(5k $\rightarrow$ 10k $\rightarrow$ 20k) will monotonically improve
+POPE-Adversarial F1, with $\beta$, LoRA rank, and training steps per sample
+held constant.}
+
+Three CT-DPO models are trained on nested subsets of the same 20k pair pool
+(subsampled with seed 42).
+
+\begin{table}[h]
+\centering
+\caption{H2 test: POPE-Adversarial performance vs.\ CT-DPO dataset size.}
+\label{tab:h2_scale}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Training Pairs} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+5,000  & \red{PENDING} & \red{---} & \red{---} & \red{PENDING} \\
+10,000 & \red{PENDING} & \red{---} & \red{---} & \red{PENDING} \\
+20,000 & \red{PENDING} & \red{---} & \red{---} & \red{PENDING} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Insert scale curve figure when Person 3 completes:
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.55\textwidth]{outputs/figures/h2_scale_curve.png}
+%     \caption{POPE-Adversarial F1 vs.\ number of CT-DPO preference pairs.
+%              Error bars omitted (single run per scale due to compute budget).}
+%     \label{fig:h2_scale}
+% \end{figure}
+
+\textbf{H2 Verdict:} \red{PENDING — fill after run\_h2\_scale.py completes.}
+% \textbf{H2 Supported:} F1 increases from XX.X\% (5k) to XX.X\% (10k) to
+%   XX.X\% (20k), confirming monotone improvement with dataset size.
+%
+% \textbf{H2 Partially Supported / Not Supported:} [describe plateau or
+%   non-monotone result and give interpretation].
+
+
+% -----------------------------------------------------------------------
+% H3
+% -----------------------------------------------------------------------
+\subsubsection{H3 — Behavioral Shift: FP/FN Ratio}
+
+\textbf{Hypothesis H3:}
+\textit{Compared to the Vanilla baseline, CT-DPO will exhibit a lower FP/FN
+ratio on POPE-Adversarial, where FP = model predicts ``yes'' when label is ``no''
+(hallucination) and FN = model predicts ``no'' when label is ``yes'' (missed
+object). A lower FP/FN ratio indicates the model has shifted from
+hallucination-prone to conservative behavior.}
+
+We evaluate 50 POPE-Adversarial questions per model (same fixed subset, seed 42)
+and automatically classify each error using ground-truth POPE labels.
+
+\begin{table}[h]
+\centering
+\caption{H3 test: Error type distribution across 50 POPE-Adversarial samples per model.
+FP/FN ratio $< 1$ indicates more conservative (less hallucination-prone) behavior.}
+\label{tab:h3_fpfn}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{FP} & \textbf{FN} & \textbf{FP/FN} & \textbf{FN/FP} & \textbf{Acc.} \\
+\midrule
+Vanilla LLaVA  & \red{PENDING} & \red{---} & \red{---} & \red{---} & \red{---} \\
+SFT (LoRA)     & \red{PENDING} & \red{---} & \red{---} & \red{---} & \red{---} \\
+Random DPO     & \red{PENDING} & \red{---} & \red{---} & \red{---} & \red{---} \\
+\textbf{CT-DPO}& \red{PENDING} & \red{---} & \red{PENDING} & \red{---} & \red{---} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Insert FP/FN figure when Person 4 completes:
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.9\textwidth]{outputs/figures/h3_fp_fn.png}
+%     \caption{Left: Stacked FP/FN error counts per model. Right: FP/FN ratio
+%              (lower = less hallucination-prone). Dashed line at ratio = 1 marks
+%              the FP = FN boundary.}
+%     \label{fig:h3_fpfn}
+% \end{figure}
+
+\textbf{H3 Verdict:} \red{PENDING — fill after run\_h3\_analysis.py completes.}
+% \textbf{H3 Supported:} CT-DPO FP/FN = X.XX, compared to Vanilla FP/FN = X.XX.
+%   The ratio drops below 1.0 for CT-DPO, confirming a shift from hallucination
+%   errors to conservative (miss) errors, consistent with a model that has learned
+%   to doubt language priors and require stronger visual evidence.
+%
+% \textbf{H3 Not Supported:} [describe result and interpretation].
+
+
+% -----------------------------------------------------------------------
+% 4.6  Visualizations and Failure Mode Analysis
+% -----------------------------------------------------------------------
+\subsection{Visualizations and Failure Mode Analysis}
+
+% ---- Intervention gap figure ----
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=\textwidth]{outputs/figures/intervention_gap.png}
+%     \caption{Left: Hallucination rate under neutral and biased prompts per model.
+%              Right: Intervention gap $\Delta H$ — the key measure of language
+%              prior susceptibility. CT-DPO is expected to show the smallest gap.}
+%     \label{fig:intervention_gap}
+% \end{figure}
+
+% ---- POPE comparison figure ----
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=\textwidth]{outputs/figures/pope_comparison.png}
+%     \caption{POPE benchmark Accuracy and F1 across all four models and three
+%              splits. CT-DPO is expected to achieve the highest Adversarial F1.}
+%     \label{fig:pope_comparison}
+% \end{figure}
+
+% ---- Qualitative examples ----
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=\textwidth]{outputs/figures/qualitative_grid.png}
+%     \caption{Qualitative examples: same image shown to each model under neutral
+%              and biased prompts. Red text highlights hallucinated objects.}
+%     \label{fig:qualitative}
+% \end{figure}
+
+\subsubsection{Failure Mode Analysis}
+
+To understand where CT-DPO still fails, we inspect the false positive cases
+saved by the H3 analysis pipeline (\texttt{outputs/h3\_manual\_review.json}).
+\red{PENDING — fill after Person 4 reviews error cases. Structure: describe
+2-3 recurring failure patterns, e.g., high-frequency objects that co-occur with
+many others simultaneously, or objects with ambiguous visual appearance that
+confuse the vision encoder regardless of DPO training.}
+
+Typical failure modes observed in prior work~\cite{zhao2023beyond, fu2025mitigating}
+include:
+\begin{itemize}
+    \item \textbf{Superordinate category leakage:} The model learns not to
+          mention ``mouse'' when only a keyboard is present, but may still
+          mention ``electronics'' or ``device'' — a synonym-level hallucination
+          not captured by exact COCO category matching.
+    \item \textbf{High-frequency prior saturation:} Pairs with extremely high
+          NPMI (e.g., ``fork–knife'', NPMI $\approx$ 0.7) remain difficult to
+          suppress because the prior is reinforced across millions of text tokens
+          during LLaVA's original LLM pre-training, not just COCO fine-tuning.
+\end{itemize}
+
+
+% -----------------------------------------------------------------------
+% 4.7  Key Observations
+% -----------------------------------------------------------------------
+\subsection{Key Observations}
+
+From our baseline results and the structure of the CT-DPO experiments, we
+draw the following observations:
+
+\begin{enumerate}
+    \item \textbf{Base model is visually competent under neutral prompts.}
+          With only 2\% neutral hallucination rate, Vanilla LLaVA demonstrates
+          strong visual grounding when no textual bias is introduced. Hallucination
+          is not an inherent vision encoder limitation — it is a language decoder
+          problem triggered by co-occurrence priors.
+    \item \textbf{Language priors dominate visual evidence.}
+          The 38-point intervention gap ($\Delta H = 0.38$) provides quantitative
+          evidence that the LLaVA language model component overrides visual
+          evidence in the presence of co-occurrence cues.
+    \item \textbf{Preference training is more effective than supervised grounding.}
+          Random DPO ($\Delta H = 20.6\%$) outperforms SFT ($\Delta H = 26.2\%$)
+          despite using the same training data, confirming that contrastive
+          preference signal is more informative for hallucination suppression than
+          maximum-likelihood fitting.
+    \item \textbf{CT-DPO targets the root cause.}
+          By constructing $y_{\text{lose}}$ captions that specifically activate
+          high-PMI language priors, CT-DPO trains the model to resist precisely
+          the statistical patterns that cause the observed 38-point failure mode,
+          rather than penalizing arbitrary noise (Random DPO) or rewarding correct
+          outputs without contrastive signal (SFT).
+          \red{PENDING: update with quantitative comparison once CT-DPO results
+          are available.}
+\end{enumerate}
