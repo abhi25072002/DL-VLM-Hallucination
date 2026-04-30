@@ -69,6 +69,8 @@ def generate_ct_pairs(
     n_pairs: int,
     min_npmi: float,
     seed: int,
+    checkpoint_path: str = "outputs/ct_pairs_checkpoint.json",
+    checkpoint_every: int = 1000,
 ) -> list:
     """Generate CT-DPO preference pairs from COCO training data.
 
@@ -109,7 +111,14 @@ def generate_ct_pairs(
     # but take at least 1 and cap dynamically as we fill the budget.
     samples_per_pair = max(1, (n_pairs // len(high_pmi)) + 1)
 
+    # Resume from checkpoint if it exists
     pairs: list = []
+    if os.path.exists(checkpoint_path):
+        with open(checkpoint_path) as f:
+            pairs = json.load(f)
+        logger.info(f"Resumed from checkpoint: {len(pairs)} pairs already done.")
+
+    last_checkpoint = len(pairs)
     pair_bar = tqdm(high_pmi, desc="Generating CT pairs")
 
     for A, B, npmi_score in pair_bar:
@@ -152,6 +161,13 @@ def generate_ct_pairs(
             )
 
         pair_bar.set_postfix({"pairs": len(pairs)})
+
+        # Save checkpoint every 1000 pairs
+        if len(pairs) - last_checkpoint >= checkpoint_every:
+            with open(checkpoint_path, "w") as f:
+                json.dump(pairs, f)
+            logger.info(f"Checkpoint saved: {len(pairs)} pairs → {checkpoint_path}")
+            last_checkpoint = len(pairs)
 
     rng.shuffle(pairs)
     logger.info(f"Generated {len(pairs)} CT-DPO preference pairs.")
@@ -245,6 +261,8 @@ def main():
         use_llama=not args.no_llama,
     )
 
+    checkpoint_path = os.path.join(os.path.dirname(out_path), "ct_pairs_checkpoint.json")
+
     # Generate pairs
     pairs = generate_ct_pairs(
         coco=coco_train,
@@ -253,6 +271,7 @@ def main():
         n_pairs=args.n_pairs,
         min_npmi=args.min_npmi,
         seed=config.get("seed", 42),
+        checkpoint_path=checkpoint_path,
     )
 
     # Save

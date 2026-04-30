@@ -18,7 +18,7 @@
 #SBATCH -c 8
 #SBATCH --mem=64G
 #SBATCH -t 08:00:00
-#SBATCH -q inferno
+#SBATCH -q coc-ice
 #SBATCH -o logs/person1_datagen_%j.out
 #SBATCH -e logs/person1_datagen_%j.err
 
@@ -34,12 +34,13 @@ module purge
 module load anaconda3/2023.03
 module load cuda/11.8.0
 
-cd ~/scratch/vlm_hallucination
-source vlm_env/bin/activate
+cd ~/scratch/vlm_hallucinations_dl
+source venv/bin/activate
 
 export HF_HOME="$PWD/hf_cache"
 export NLTK_DATA="$PWD/nltk_data"
 export TRANSFORMERS_CACHE="$PWD/hf_cache"
+export HF_TOKEN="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"
 
 mkdir -p logs outputs
 

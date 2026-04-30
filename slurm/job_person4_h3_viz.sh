@@ -25,7 +25,7 @@
 #SBATCH -c 4
 #SBATCH --mem=32G
 #SBATCH -t 06:00:00
-#SBATCH -q inferno
+#SBATCH -q coc-ice
 #SBATCH -o logs/person4_h3_viz_%j.out
 #SBATCH -e logs/person4_h3_viz_%j.err
 
@@ -41,8 +41,8 @@ module purge
 module load anaconda3/2023.03
 module load cuda/11.8.0
 
-cd ~/scratch/vlm_hallucination
-source vlm_env/bin/activate
+cd ~/scratch/vlm_hallucinations_dl
+source venv/bin/activate
 
 export HF_HOME="$PWD/hf_cache"
 export NLTK_DATA="$PWD/nltk_data"
