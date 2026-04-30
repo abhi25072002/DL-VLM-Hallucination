@@ -37,3 +37,7 @@ outputs/pmi_cache.json
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Hugging Face
+hf_cache/
+nltk_data/
