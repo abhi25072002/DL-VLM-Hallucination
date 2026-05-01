@@ -346,6 +346,19 @@ class DPOTrainer:
         loss = -F.logsigmoid(logits)
         return loss
 
+    def _find_latest_checkpoint(self) -> Optional[str]:
+        """Return path to latest checkpoint-N dir in output_dir, or None."""
+        if not os.path.exists(self.output_dir):
+            return None
+        ckpts = [
+            d for d in os.listdir(self.output_dir)
+            if d.startswith("checkpoint-") and os.path.isdir(os.path.join(self.output_dir, d))
+        ]
+        if not ckpts:
+            return None
+        latest = max(ckpts, key=lambda x: int(x.split("-")[1]))
+        return os.path.join(self.output_dir, latest)
+
     def train(self) -> Dict[str, float]:
         """Run the DPO training loop.
 
@@ -376,15 +389,28 @@ class DPOTrainer:
             optimizer, num_warmup_steps=0, num_training_steps=max(total_steps, 1)
         )
 
-        self.policy_model.train()
+        # ── Resume from latest checkpoint if one exists ───────────────────────
         global_step = 0
+        pairs_to_skip = 0
+        resume_ckpt = self._find_latest_checkpoint()
+        if resume_ckpt:
+            logger.info(f"Resuming from checkpoint: {resume_ckpt}")
+            self.llava.load_adapter(resume_ckpt)
+            global_step = int(os.path.basename(resume_ckpt).split("-")[1])
+            pairs_to_skip = global_step * grad_accum * batch_size
+            logger.info(f"Skipping first {pairs_to_skip} pairs (already trained)")
+
+        self.policy_model.train()
         total_loss = 0.0
 
         for epoch in range(num_epochs):
             logger.info(f"DPO Epoch {epoch + 1}/{num_epochs}")
             random.shuffle(pairs)
+            epoch_pairs = pairs[pairs_to_skip:] if epoch == 0 else pairs
+            pairs_to_skip = 0  # only skip on first epoch
 
-            for i in tqdm(range(0, len(pairs), batch_size), desc=f"DPO Epoch {epoch+1}"):
+            for i in tqdm(range(0, len(epoch_pairs), batch_size), desc=f"DPO Epoch {epoch+1}"):
+                batch = epoch_pairs[i:i + batch_size]
                 batch = pairs[i:i + batch_size]
                 batch_loss = torch.tensor(0.0, device=self.policy_model.device)
 
