@@ -148,6 +148,33 @@ class POPEEvaluator:
         logger.info(f"Loaded {len(samples)} POPE samples ({self.split})")
         return samples
 
+    def _checkpoint_path(self) -> str:
+        os.makedirs("outputs/pope_checkpoints", exist_ok=True)
+        return f"outputs/pope_checkpoints/{self.model_name}_{self.split}.json"
+
+    def _save_checkpoint(self, predictions, labels, raw_responses, unparseable_count):
+        with open(self._checkpoint_path(), "w") as f:
+            json.dump({
+                "predictions": predictions,
+                "labels": labels,
+                "raw_responses": raw_responses,
+                "unparseable_count": unparseable_count,
+            }, f)
+
+    def _load_checkpoint(self):
+        path = self._checkpoint_path()
+        if os.path.exists(path):
+            with open(path) as f:
+                data = json.load(f)
+            logger.info(f"Resuming POPE from checkpoint: {len(data['predictions'])} samples done.")
+            return (
+                data["predictions"],
+                data["labels"],
+                data["raw_responses"],
+                data["unparseable_count"],
+            )
+        return [], [], [], 0
+
     def evaluate(self) -> Dict[str, Any]:
         """Run POPE benchmark evaluation.
 
@@ -159,14 +186,14 @@ class POPEEvaluator:
         Returns:
             Dict with POPE metrics (accuracy, precision, recall, F1).
         """
-        predictions: List[int] = []
-        labels: List[int] = []
-        unparseable_count = 0
-        raw_responses: List[str] = []
+        predictions, labels, raw_responses, unparseable_count = self._load_checkpoint()
+        start_idx = len(predictions)
 
         logger.info(f"Running POPE evaluation ({self.split}) on {len(self.samples)} samples")
+        if start_idx > 0:
+            logger.info(f"Resuming from sample {start_idx}/{len(self.samples)}")
 
-        for sample in tqdm(self.samples, desc=f"POPE ({self.split})"):
+        for sample in tqdm(self.samples[start_idx:], desc=f"POPE ({self.split})", initial=start_idx, total=len(self.samples)):
             if not os.path.exists(sample.image):
                 logger.warning(f"Image not found: {sample.image}, skipping")
                 continue
@@ -186,6 +213,15 @@ class POPEEvaluator:
 
             predictions.append(pred_label)
             labels.append(sample.label)
+
+            # Checkpoint every 100 samples
+            if len(predictions) % 100 == 0:
+                self._save_checkpoint(predictions, labels, raw_responses, unparseable_count)
+                logger.info(f"Checkpoint saved at {len(predictions)}/{len(self.samples)} samples")
+
+        # Remove checkpoint on successful completion
+        if os.path.exists(self._checkpoint_path()):
+            os.remove(self._checkpoint_path())
 
         # Compute metrics
         metrics = compute_pope_metrics(predictions, labels)

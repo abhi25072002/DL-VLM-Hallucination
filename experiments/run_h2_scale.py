@@ -162,6 +162,7 @@ def main(
     config_path: str = "configs/config.yaml",
     pairs_file: str = None,
     sizes: list = None,
+    output: str = None,
 ) -> None:
     """Run H2 scale experiment across multiple dataset sizes.
 
@@ -224,7 +225,7 @@ def main(
 
     # Save results
     os.makedirs(config["paths"]["output_dir"], exist_ok=True)
-    h2_out = os.path.join(config["paths"]["output_dir"], "h2_scale_results.json")
+    h2_out = output or os.path.join(config["paths"]["output_dir"], "h2_scale_results.json")
     with open(h2_out, "w") as f:
         json.dump(h2_results, f, indent=2)
     logger.info(f"\nH2 results saved to {h2_out}")
@@ -273,5 +274,10 @@ if __name__ == "__main__":
         default=DEFAULT_SIZES,
         help="Dataset sizes to test (default: 5000 10000 20000)",
     )
+    parser.add_argument(
+        "--output",
+        default=None,
+        help="Override output JSON path (default: outputs/h2_scale_results.json)",
+    )
     args = parser.parse_args()
-    main(args.config, args.pairs_file, args.sizes)
+    main(args.config, args.pairs_file, args.sizes, args.output)
