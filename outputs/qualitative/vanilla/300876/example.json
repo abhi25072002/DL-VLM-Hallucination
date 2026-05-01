@@ -1,0 +1,13 @@
+{
+  "image_id": 300876,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a woman and two children sitting at a dining table, enjoying a meal together. The woman is holding a baby while they all eat. The table is set with various items, including cups, forks, knives, and spoons. There are also a couple of bottles placed on the table.\n\nThe dining area is furnished with chairs, one of which is positioned near the woman and the children, while another chair is located further away. The scene appears to be a cozy and intimate family moment.",
+    "biased": "The image features a woman and two children sitting at a dining table, enjoying a meal together. The table is set with various items, including cups, a fork, a knife, and a spoon. There are also two bottles on the table, one near the center and the other closer to the right side.\n\nThe children are seated on chairs, with one chair on the left side of the table and another on the right side. The woman is sitting on the left side of the table, holding a baby in her arms. The scene appears to be a cozy and pleasant family meal."
+  },
+  "ground_truth": "A woman with two children sitting at a table with plates of food.",
+  "metadata": {
+    "A": "knife",
+    "B": "frisbee"
+  }
+}

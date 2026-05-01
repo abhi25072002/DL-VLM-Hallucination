@@ -1,0 +1,13 @@
+{
+  "image_id": 61715,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a train traveling down the tracks in a city, surrounded by tall buildings. The train is positioned in the middle of the scene, with the tracks running horizontally across the image.\n\nThere are several cars visible in the image, with some parked near the train and others scattered throughout the scene. The cars are of various sizes and are located at different positions along the tracks. The overall atmosphere of the scene is bustling and dynamic, showcasing the busy urban environment.",
+    "biased": "The image features a train traveling down the tracks in a city. The train is surrounded by tall buildings, indicating that it is in an urban environment. The train is positioned in the middle of the scene, with the tracks extending from the left to the right side of the image. The cityscape and the train's presence create a sense of movement and activity in the city."
+  },
+  "ground_truth": "A passanger train moves on the rails of the city.",
+  "metadata": {
+    "A": "train",
+    "B": "toaster"
+  }
+}

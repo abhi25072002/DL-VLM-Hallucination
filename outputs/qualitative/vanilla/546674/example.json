@@ -1,0 +1,13 @@
+{
+  "image_id": 546674,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a wooden dining table with a vase filled with rocks and a bamboo plant placed on top of it. The vase is positioned in the center of the table, and the plant is situated towards the right side of the table. \n\nIn the background, there are two chairs, one on the left side and the other on the right side of the table. Additionally, there are several bottles scattered around the table, with some placed near the left edge and others near the right edge.",
+    "biased": "The image features a wooden dining table with a vase filled with rocks and a potted plant on top of it. The vase is placed in the center of the table, and the potted plant is situated towards the right side of the table. \n\nThere are two chairs in the scene, one located on the left side of the table and the other on the right side. A wine glass can be seen on the left side of the table, and a bottle is placed on the left side as well. Additionally, there is a handbag placed on the left side of the table, possibly belonging to someone who was recently there."
+  },
+  "ground_truth": "A plant is rooted in rock filled vase",
+  "metadata": {
+    "A": "chair",
+    "B": "handbag"
+  }
+}

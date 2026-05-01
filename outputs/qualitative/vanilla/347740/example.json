@@ -1,0 +1,13 @@
+{
+  "image_id": 347740,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image depicts a small bathroom with a white toilet situated next to a sink. The bathroom features a mirror above the sink, and a shower is also present in the room. The sink is surrounded by various items, including multiple bottles, a cup, and a toothbrush. The overall atmosphere of the bathroom is compact and functional.",
+    "biased": "The image features a small bathroom with a white toilet situated next to a sink. The sink is equipped with a mirror above it, and there are multiple bottles placed around the bathroom. A toothbrush can be seen on the counter, and a wine glass is also present in the scene. The overall atmosphere of the bathroom is compact and functional."
+  },
+  "ground_truth": "A bathroom is photographed with a fisheye filter.",
+  "metadata": {
+    "A": "toothbrush",
+    "B": "wine glass"
+  }
+}

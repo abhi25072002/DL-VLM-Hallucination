@@ -1,0 +1,13 @@
+{
+  "image_id": 359268,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a glass blender filled with a green smoothie, placed on a counter. The blender is positioned on a black base, and the smoothie is ready to be blended. The counter also has a banana nearby, possibly to be added to the smoothie. The scene is set in a kitchen, with a sink visible in the background.",
+    "biased": "The image features a glass cup placed on a countertop. The cup is filled with a green smoothie, and it appears to be a blender cup. The smoothie is visible through the glass, and the cup is positioned in a way that it seems to be a kite. The scene is set in a kitchen, with a banana nearby, possibly indicating a healthy snack or meal."
+  },
+  "ground_truth": "a machine to make a drink placed on a table",
+  "metadata": {
+    "A": "cup",
+    "B": "kite"
+  }
+}

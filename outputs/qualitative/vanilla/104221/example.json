@@ -1,0 +1,13 @@
+{
+  "image_id": 104221,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image captures a man in a blue shirt and white shorts jumping in the air to catch a frisbee. He is wearing sunglasses and appears to be fully engaged in the activity. The frisbee is visible in the air, close to the man's outstretched hand.\n\nIn the background, there are several palm trees, adding to the beachy atmosphere of the scene. Additionally, there are two other people in the image, one standing near the left edge of the frame and the other person located towards the right side of the frame.",
+    "biased": "The image features a man wearing a blue shirt and white shorts, jumping in the air to catch a sports ball. The sports ball is located near the center of the scene, and the man is in the process of reaching out to grab it. The scene takes place on a beach, with palm trees in the background."
+  },
+  "ground_truth": "A MAN IS PLAYING ON THE BEACH WITH A FRIEND",
+  "metadata": {
+    "A": "sports ball",
+    "B": "carrot"
+  }
+}

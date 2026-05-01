@@ -1,0 +1,13 @@
+{
+  "image_id": 439774,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a man sitting on a couch with two children and a dog. The man is holding the dog while the children are sitting next to him. The scene appears to be a cozy and comfortable family moment.\n\nThe couch is situated in a living room, and there are two chairs in the room, one near the couch and the other further away. A book can be seen on the floor, possibly indicating a reading session or a shared interest among the family members.",
+    "biased": "The image features a man sitting on a couch with two children and a dog. The man is wearing a white shirt, and the children are sitting on either side of him. The dog is positioned between the man and the girl on the right side.\n\nIn the room, there is a chair located near the left side of the couch. A teddy bear is also present in the scene, placed on the floor near the right side of the couch. Additionally, there is a book on the floor, closer to the right side of the image."
+  },
+  "ground_truth": "A man and two girls sitting on a couch with a dog.",
+  "metadata": {
+    "A": "teddy bear",
+    "B": "refrigerator"
+  }
+}

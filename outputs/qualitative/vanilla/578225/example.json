@@ -1,0 +1,13 @@
+{
+  "image_id": 578225,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image depicts a living room with a red couch and a television placed on a stand. The room is filled with various items, including a backpack, a handbag, and a suitcase. There are also several books scattered throughout the space. A dining table can be seen in the room, and a remote control is placed on the couch. The room appears to be in a state of disarray, with clutter and items strewn about.",
+    "biased": "The image depicts a living room with a red couch and a television placed on a stand. The room is cluttered with various items, including a backpack, a handbag, and a suitcase. There are also several books scattered around the room. A remote control can be seen on the couch, and a cup is placed nearby. The overall scene suggests a lived-in and somewhat disorganized living space."
+  },
+  "ground_truth": "a wood floored living room with cleaning items in it",
+  "metadata": {
+    "A": "tv",
+    "B": "skis"
+  }
+}

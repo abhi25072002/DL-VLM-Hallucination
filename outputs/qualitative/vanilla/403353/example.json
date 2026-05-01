@@ -1,0 +1,13 @@
+{
+  "image_id": 403353,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a bed with a lamp on the side, providing a cozy atmosphere. On the bed, there is a book placed next to a pillow, creating a comfortable reading spot. The bed is situated in a room with a wall behind it, and a fan is also present in the scene, likely for air circulation.",
+    "biased": "The image features a bed with a backpack placed on it. The bed is covered with a blue comforter, and there is a book lying on the bed as well. The backpack is located near the center of the bed, and the overall scene gives a sense of a cozy and comfortable environment."
+  },
+  "ground_truth": "A lamp sitting next to a small bed with a book on top of it.",
+  "metadata": {
+    "A": "bed",
+    "B": "backpack"
+  }
+}

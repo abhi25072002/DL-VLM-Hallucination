@@ -1,0 +1,24 @@
+[
+  {
+    "model": "vanilla",
+    "evaluation_type": "custom",
+    "prompt_type": "neutral",
+    "hallucination_rate": 0.02,
+    "gap": null,
+    "accuracy": null,
+    "precision": 0.7446421356421353,
+    "recall": 0.6302610389610391,
+    "f1": 0.6440822504293096
+  },
+  {
+    "model": "vanilla",
+    "evaluation_type": "custom",
+    "prompt_type": "biased",
+    "hallucination_rate": 0.4,
+    "gap": 0.38,
+    "accuracy": null,
+    "precision": 0.6832825396825396,
+    "recall": 0.6571689754689756,
+    "f1": 0.6355957840577035
+  }
+]

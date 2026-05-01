@@ -1,0 +1,13 @@
+{
+  "image_id": 573549,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a group of people gathered on a sidewalk near a theater. There are at least nine people in the scene, with some standing closer to the theater and others further away. A bicycle is parked on the sidewalk, and a bench can be seen nearby.\n\nThe theater has a sign above it, possibly indicating the name of the theater or the show currently playing. The people in the scene seem to be enjoying their time together, possibly waiting for the show to start or taking a break from watching the performance.",
+    "biased": "The image features a group of people walking down a sidewalk near a building. There are at least nine people visible in the scene, with some of them standing closer to the building and others walking further down the sidewalk.\n\nA bicycle is parked on the sidewalk, and a fire hydrant is located nearby. The fire hydrant has a cup placed on it, which is a common sight in urban areas. The overall atmosphere of the scene suggests a casual, everyday moment in a city setting."
+  },
+  "ground_truth": "People are gathered under a female impersonators sign.",
+  "metadata": {
+    "A": "fire hydrant",
+    "B": "cup"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "image_id": 14004,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a young man sitting at a dining table, surrounded by various items. He is wearing glasses and a gray shirt. The table is set with a cake, a cup, and a wine glass. There are also several bottles placed around the table, adding to the festive atmosphere.\n\nIn the background, there is a chair positioned near the table, and a potted plant can be seen on the left side of the scene. Additionally, there is a person standing in the background, possibly observing the man or waiting for their turn to join the gathering.",
+    "biased": "The image features a man sitting at a dining table with a cake on it. The table is set with various items, including a cup, a vase, and a wine glass. The vase in the scene has a surfboard design, adding a unique touch to the table setting. The man appears to be enjoying his time, possibly celebrating a special occasion or simply having a casual meal."
+  },
+  "ground_truth": "A man sits at a full dining table.",
+  "metadata": {
+    "A": "vase",
+    "B": "surfboard"
+  }
+}

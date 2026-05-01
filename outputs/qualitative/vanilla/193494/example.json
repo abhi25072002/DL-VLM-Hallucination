@@ -1,0 +1,13 @@
+{
+  "image_id": 193494,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a bedroom with a bed placed in the center of the room. The bed is covered with a quilt, and there are several pillows on it. The room is decorated with blue curtains, creating a cozy atmosphere.\n\nIn addition to the bed, there are a few clothes hanging on a rack, adding to the room's lived-in feel. A chair is also present in the room, situated near the bed. The overall scene gives the impression of a comfortable and inviting bedroom space.",
+    "biased": "The image features a bed with a blue cover and a blue comforter. The bed is adorned with a quilt, and there are several pillows on it. The bed is situated in a room with a blue tarp covering the walls, giving the space a unique and cozy atmosphere."
+  },
+  "ground_truth": "A bed in a ten with a colorful ceiling.",
+  "metadata": {
+    "A": "bed",
+    "B": "orange"
+  }
+}

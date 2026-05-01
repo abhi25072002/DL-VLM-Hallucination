@@ -1,0 +1,13 @@
+{
+  "image_id": 12860,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a beautiful vase filled with pink roses, placed on a granite countertop. The vase is positioned in the center of the scene, and the roses are spread throughout the vase, creating a visually appealing arrangement. The countertop appears to be a part of a kitchen, as there is a sink visible in the background.",
+    "biased": "The image features a beautiful vase filled with pink roses, placed on a granite countertop. The vase is positioned in the center of the scene, and the roses are arranged in a visually appealing manner. The countertop appears to be made of granite, adding a touch of elegance to the overall setting."
+  },
+  "ground_truth": "A vase filled with pink flowers on top of a table.",
+  "metadata": {
+    "A": "vase",
+    "B": "orange"
+  }
+}

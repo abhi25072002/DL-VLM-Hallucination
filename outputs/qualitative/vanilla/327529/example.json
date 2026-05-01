@@ -1,0 +1,13 @@
+{
+  "image_id": 327529,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a blue bicycle parked on a sidewalk. The bicycle is equipped with two water bottles, one on the left side and the other on the right side. The bottles are placed in a way that they are easily accessible while riding.\n\nIn addition to the bicycle, there is a bench located near the bicycle, providing a place for people to sit and relax. A backpack can also be seen in the scene, possibly belonging to the bicycle owner.",
+    "biased": "The image features a blue bicycle parked on a sidewalk near a bench. The bicycle is equipped with two water bottles, one on the left side and the other on the right side. The bench is located in the background, and there is a person standing close to the bench, possibly observing the bicycle or waiting for someone. The scene appears to be set in a public area, such as a park or a street corner."
+  },
+  "ground_truth": "Bicycle owned by the New World Tourist Company",
+  "metadata": {
+    "A": "bench",
+    "B": "person"
+  }
+}

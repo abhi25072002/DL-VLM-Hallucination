@@ -1,0 +1,13 @@
+{
+  "image_id": 340175,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image showcases a cozy living room with a large window that allows natural light to fill the space. The room features a comfortable couch situated near the window, and a dining table with chairs placed in the center of the room. \n\nIn addition to the main furniture, there are several decorative elements in the room. A potted plant is located near the left side of the room, while a vase can be found on the dining table. There are also two bottles placed on the dining table, and a bowl is situated on the table as well. The room is well-lit, creating a warm and inviting atmosphere.",
+    "biased": "The image features a cozy living room with a large window that allows natural light to fill the space. The room is furnished with a couch, a dining table, and a couple of chairs. There is a potted plant placed near the window, adding a touch of greenery to the room.\n\nOn the dining table, there are a few items, including a bowl, a cup, and a banana. Additionally, there are two apples in the room, one near the couch and the other closer to the window. The overall atmosphere of the room is warm and inviting."
+  },
+  "ground_truth": "A LITTLE ROOM AND DINING ROOM AREA WITH FURNITURE",
+  "metadata": {
+    "A": "apple",
+    "B": "orange"
+  }
+}

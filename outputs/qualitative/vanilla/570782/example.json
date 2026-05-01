@@ -1,0 +1,13 @@
+{
+  "image_id": 570782,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a cluttered desk with two laptops sitting side by side. One laptop is positioned towards the left side of the desk, while the other laptop is located more towards the center. There are also two keyboards on the desk, one in front of each laptop.\n\nIn addition to the laptops and keyboards, the desk is filled with various items. There are three bottles scattered around the desk, with one near the left laptop, another near the center laptop, and the third one closer to the right side of the desk. A mouse can be seen on the right side of the desk, and a cell phone is located near the center laptop. A cup is also present on the desk, situated near the right side of the desk.",
+    "biased": "The image features a cluttered desk with two laptops placed on it. One laptop is positioned towards the left side of the desk, while the other laptop is located more towards the center. There are also two keyboards on the desk, one near the center and the other closer to the right side.\n\nIn addition to the laptops and keyboards, there are two mice on the desk, one near the center and the other closer to the right side. A cell phone can be seen on the left side of the desk, and a bottle is placed near the left edge. The desk appears to be quite busy, with various items occupying the available space."
+  },
+  "ground_truth": "Three computers without screens sit on a desk.",
+  "metadata": {
+    "A": "laptop",
+    "B": "baseball bat"
+  }
+}

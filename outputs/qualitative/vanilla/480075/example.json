@@ -1,0 +1,13 @@
+{
+  "image_id": 480075,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image depicts a group of people boarding a green and blue bus at a bus stop. There are at least 12 people visible in the scene, with some standing closer to the bus and others further away. \n\nThe bus is parked on the side of the road, occupying a significant portion of the image. A few personal items can be seen among the passengers, such as a backpack and a handbag. The scene captures the hustle and bustle of people commuting and traveling together.",
+    "biased": "The image features a large green and blue bus parked at a bus stop, with several people waiting to board. There are at least 11 people visible in the scene, some of them carrying backpacks and handbags. The bus stop is equipped with a bench, where a dog can be seen sitting comfortably. The scene captures the everyday life of people waiting for public transportation."
+  },
+  "ground_truth": "A green and blue bus stopped to discharge passengers.",
+  "metadata": {
+    "A": "bench",
+    "B": "dog"
+  }
+}

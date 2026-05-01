@@ -1,0 +1,13 @@
+{
+  "image_id": 156696,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a train station with a train on the tracks. The train is positioned in the middle of the scene, occupying a significant portion of the image. \n\nThere are several people in the scene, with one person standing close to the train, and others scattered around the station. Some of the people are closer to the train, while others are further away. The presence of multiple individuals suggests that the train station is a busy location.",
+    "biased": "The image features a train with a TV mounted on the front of the engine. The train is parked on a track, and there are two people standing nearby, possibly waiting for the train to depart or just observing the scene. The TV on the train is a notable feature, providing entertainment for passengers during their journey."
+  },
+  "ground_truth": "a train on train tracks at a train station",
+  "metadata": {
+    "A": "train",
+    "B": "tv"
+  }
+}

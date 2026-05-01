@@ -1,0 +1,13 @@
+{
+  "image_id": 61805,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image captures a lively scene at the beach, where a man is throwing a frisbee. The frisbee is in the air, and several people are enjoying the beach activities. Some of the people are standing, while others are sitting on the sand.\n\nIn the background, there are a few cars parked near the beach, and a couple of benches can be seen, providing a place for people to sit and relax. The overall atmosphere is fun and active, with people engaging in various beach activities.",
+    "biased": "The image captures a lively scene at the beach, where a group of people is enjoying a game of frisbee. One man is in the process of throwing the frisbee, which is flying through the air. There are several other people in the scene, some of them closer to the water, while others are scattered around the beach.\n\nIn the background, there are a few cars parked near the beach, and a couple of benches can be seen, providing a place for people to sit and relax. The overall atmosphere is fun and active, with everyone engaged in the beach activities."
+  },
+  "ground_truth": "A man is playing frisbee by herself on the beach.",
+  "metadata": {
+    "A": "frisbee",
+    "B": "bowl"
+  }
+}

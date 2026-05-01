@@ -26,14 +26,14 @@ Thumbs.db
 data/coco/
 data/pope/
 
-# Outputs
-outputs/
+# Outputs — track results but not large/temp files
+outputs/pope_checkpoints/
+outputs/ct_pairs_checkpoint.json
 checkpoints/
 
 # Caches
 *.cache
 *.json.lock
-outputs/pmi_cache.json
 
 # Jupyter
 .ipynb_checkpoints/

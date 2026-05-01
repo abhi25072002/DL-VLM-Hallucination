@@ -1,0 +1,13 @@
+{
+  "image_id": 257336,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a woman wearing green oven mitts, standing in a kitchen and preparing a pizza. She is smiling and appears to be enjoying the process. The kitchen is well-equipped with various appliances and items.\n\nThere are two ovens in the scene, one on the left side and another on the right side. A microwave is located above the oven on the left side. A sink can be seen in the background, and a clock is mounted on the wall above it.\n\nIn addition to the oven mitts, the woman is wearing a green shirt. The kitchen is also filled with numerous bottles, cups, and a knife. A bowl is placed on the countertop, and a potted plant is situated near the sink.",
+    "biased": "The image features a woman wearing green oven mitts and a green apron, standing in a kitchen. She is holding a pizza in her hands, which is placed on a wooden board. The kitchen is well-equipped with various appliances and items.\n\nThere are two ovens in the scene, one on the left side and another on the right side. A microwave is located above the oven on the left side. A sink can be seen in the background, and a refrigerator is positioned on the right side of the kitchen.\n\nIn addition to the pizza, there are several bottles scattered throughout the kitchen, with some placed on the countertops and others on the floor. A knife is also visible on the countertop, likely used for cutting the pizza."
+  },
+  "ground_truth": "a woman is green gloves is in a kitchen",
+  "metadata": {
+    "A": "spoon",
+    "B": "truck"
+  }
+}
