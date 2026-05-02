@@ -21,6 +21,7 @@ import json
 import logging
 import argparse
 import random
+from typing import Optional
 
 import torch
 import numpy as np
@@ -328,8 +329,6 @@ def main(
 
 
 if __name__ == "__main__":
-    from typing import Optional
-
     parser = argparse.ArgumentParser(description="H1: CT-DPO vs baseline experiment")
     parser.add_argument("--config", default="configs/config.yaml")
     parser.add_argument(
