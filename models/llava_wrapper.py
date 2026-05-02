@@ -220,11 +220,7 @@ class LLaVAModel:
         Args:
             adapter_dir: Directory containing saved adapter weights.
         """
-        if isinstance(self.model, PeftModel):
-            # Already a PeftModel, load new adapter
-            self.model.load_adapter(adapter_dir)
-        else:
-            self.model = PeftModel.from_pretrained(self.model, adapter_dir)
+        self.model = PeftModel.from_pretrained(self.model.base_model.model if isinstance(self.model, PeftModel) else self.model, adapter_dir)
         self.model.eval()
 
     def get_model(self) -> LlavaForConditionalGeneration:

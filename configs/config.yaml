@@ -69,7 +69,7 @@ ct_dpo:
   learning_rate: 5.0e-5
   beta: 0.1
   max_train_samples: null
-  save_every_n_steps: 500
+  save_every_n_steps: 100
   negative_strategy: "ct"
   pairs_file: "outputs/ct_pairs_10000.json"  # produced by scripts/generate_ct_pairs.py
 

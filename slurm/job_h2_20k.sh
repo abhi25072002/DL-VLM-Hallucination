@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH -J vlm_h2_20k
 #SBATCH -N 1
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:A40:1
 #SBATCH -c 8
 #SBATCH --mem=64G
 #SBATCH -t 08:00:00
