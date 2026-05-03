@@ -1,0 +1,13 @@
+{
+  "image_id": 475634,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a large orange cat lying on a blue couch, comfortably resting its head on a remote control. The remote control is placed on the couch, close to the cat. The scene appears to be a cozy and relaxed environment, with the cat enjoying its time on the couch.",
+    "biased": "The image features a large orange cat lying on a blue couch, possibly sleeping. The couch is situated in a room with a dining table nearby. The table is surrounded by chairs, with one chair placed closer to the left side of the table and another chair positioned further back on the right side. The scene gives a cozy and comfortable atmosphere, with the cat enjoying its time on the couch."
+  },
+  "ground_truth": "a cat that is sitting on a couch next to a remote",
+  "metadata": {
+    "A": "cat",
+    "B": "dining table"
+  }
+}

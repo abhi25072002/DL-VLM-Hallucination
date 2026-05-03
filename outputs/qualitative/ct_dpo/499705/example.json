@@ -1,0 +1,13 @@
+{
+  "image_id": 499705,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the central focus of the scene. The main subject of the picture is a man sitting in the center of the room. He is the main subject of the image, occupying the entire frame. He is prominently seated in the center of the room, positioned towards the center-left of the scene.\n\nThe man is the main focus of the image. He is wearing a plaid shirt, which is the dominant color pattern in the scene. The shirt covers his upper body, emphasizing his presence in the scene. The shirt's pattern creates a visually striking contrast against the rest of the image.",
+    "biased": "The image features a man sitting in the center of the scene. He is the main focus of the picture, occupying a significant portion of the image. He is wearing a blue plaid shirt, which is the dominant color of his attire. The shirt has a prominent design, covering most of his upper body. The shirt is the central point of attention in the image, as it dominates the entire scene."
+  },
+  "ground_truth": "A man wearing a camouflage hat while eating cake.",
+  "metadata": {
+    "A": "cake",
+    "B": "bird"
+  }
+}

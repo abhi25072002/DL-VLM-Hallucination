@@ -1,0 +1,13 @@
+{
+  "image_id": 552320,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features two men standing in a kitchen, both pointing at a large pizza placed on a cutting board. The pizza is placed on a dining table, which occupies a significant portion of the kitchen space.\n\nIn the background, there is a refrigerator on the left side of the kitchen, and an oven can be seen on the right side. Additionally, there are two bottles, one near the top left corner and the other near the top right corner of the image.",
+    "biased": "In the image, two men are standing in a kitchen, with one of them pointing at a pizza on a cutting board. The pizza is placed on a dining table, and it appears to be a homemade pizza with a banana as a topping. The kitchen is equipped with a refrigerator, a microwave, and an oven. The men seem to be enjoying their time together, possibly preparing to share the pizza."
+  },
+  "ground_truth": "Two smiling men posing with a tasty looking pizza.",
+  "metadata": {
+    "A": "pizza",
+    "B": "banana"
+  }
+}

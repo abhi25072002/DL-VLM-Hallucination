@@ -1,0 +1,13 @@
+{
+  "image_id": 250246,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features a white toilet prominently placed in the center of the scene. The toilet is the main focus of the scene, occupying most of the space in the center of the picture. The toilet is the central point of the scene, taking up a significant portion of the space from left to right.\n\nThe toilet is the main attraction in the scene, as it is surrounded by various items. There are several orange and white plastic bags scattered around the toilet. These bags are placed in different positions around the toilet, with some positioned closer to the front, while others are located towards the back and sides of the toilet. The bags create a visually interesting and cluttered appearance, emphasizing the toilet as the focal point of the image.",
+    "biased": "The image features a white toilet bowl prominently placed in the center of the scene. The toilet bowl serves as the main focus of the image. It is positioned on the ground, taking up a significant portion of the space. The toilet is the central point of the scene, with no other objects occupying the majority of the space around it. The simplicity of the scene emphasizes the toilet as the main subject."
+  },
+  "ground_truth": "A white toilet filled with bags of garbage.",
+  "metadata": {
+    "A": "toilet",
+    "B": "chair"
+  }
+}

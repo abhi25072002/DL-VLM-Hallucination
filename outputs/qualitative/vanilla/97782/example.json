@@ -1,0 +1,13 @@
+{
+  "image_id": 97782,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a city street with several old cars parked along the sidewalk. The cars are lined up, creating a row of vintage vehicles. Some of the cars are parked closer to the foreground, while others are further back, giving the scene a sense of depth.\n\nIn addition to the cars, there are a few people scattered throughout the scene, possibly walking by or admiring the classic vehicles. The overall atmosphere of the image is nostalgic, as it captures a moment in time when these cars were more common on the streets.",
+    "biased": "The image features a city street with several cars parked along the sidewalk. Some of the cars are parked in a row, while others are parked in a more scattered manner. A fire hydrant can be seen near the center of the scene, and a parking meter is located on the right side of the street.\n\nThere are also a few people walking along the sidewalk, with one person closer to the left side of the scene and two others near the center. The overall atmosphere of the scene is that of a typical urban environment with parked cars and pedestrians going about their daily activities."
+  },
+  "ground_truth": "A black and white photo of city street with cars parked.",
+  "metadata": {
+    "A": "parking meter",
+    "B": "fire hydrant"
+  }
+}

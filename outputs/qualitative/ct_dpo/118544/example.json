@@ -1,0 +1,13 @@
+{
+  "image_id": 118544,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the central focus of the scene. The main attraction is a red laptop computer placed prominently on the wooden desk. The laptop is the centerpiece of the scene, occupying most of the desk space. The desk is made of wood and serves as the primary surface for the laptop. The desk takes up the entire width of the image, creating a strong visual emphasis on the vibrant red laptop.",
+    "biased": "The image features a central focus in the scene. The main attraction is a large, prominently placed laptop computer placed on the center of the wooden table. The laptop occupies most of the table's surface, taking up a significant portion of the space. The table is the main setting for this scene, with the laptop being the main point of interest in the image."
+  },
+  "ground_truth": "A man is looking at his laptop screen reading live posts.",
+  "metadata": {
+    "A": "cell phone",
+    "B": "couch"
+  }
+}

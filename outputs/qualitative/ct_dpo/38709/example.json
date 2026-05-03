@@ -1,0 +1,13 @@
+{
+  "image_id": 38709,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the central focus of the scene, which is the heart of the event. The main attraction is a large giraffe prominently positioned in the center of the scene. The giraffe is the main focus of the scene, occupying a significant portion of the space.\nThe scene takes place indoors, with the giraffe standing inside a red and yellow enclosure. The enclosure is the main point of interest in the room, drawing the attention of the people gathered around it. There are numerous people gathered around the giraffe, admiring and enjoying the impressive sight. The attendees are scattered throughout the room, with some standing closer to the giraffe and others further away, all taking in the impressive display.",
+    "biased": "The image features a lively scene at a carnival or fairground event. The central focus of the scene is a large giraffe, the main attraction of the event, prominently positioned in the center of the scene. The giraffe is the main point of interest, towering over the crowd of people gathered around it. The crowd consists of numerous people, predominantly women, who have gathered to admire and interact with the giraffe. They are standing in various positions around the giraffe, creating a lively and engaging atmosphere at the event."
+  },
+  "ground_truth": "A group of people standing around a giraffe.",
+  "metadata": {
+    "A": "stop sign",
+    "B": "horse"
+  }
+}

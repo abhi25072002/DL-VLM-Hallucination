@@ -1,0 +1,13 @@
+{
+  "image_id": 353317,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image is a split photo of a kitchen and dining room area. The kitchen features a refrigerator, a microwave, and an oven, while the dining room has a dining table and chairs. The kitchen is equipped with a sink and a toaster, and there are several books scattered around the space.\n\nIn the dining area, a person is standing near the table, and a handbag can be seen placed on the floor. The overall atmosphere of the space is inviting and comfortable, with a mix of modern and traditional elements.",
+    "biased": "The image features a large, well-equipped kitchen with a variety of appliances and furniture. The kitchen is predominantly white, giving it a clean and bright appearance. There is a refrigerator on the right side of the kitchen, and an oven is located towards the center.\n\nThe kitchen is furnished with a dining table and several chairs, with one chair placed near the table and another chair situated closer to the refrigerator. A microwave is also present in the kitchen, positioned above the oven.\n\nIn addition to the main appliances, there are several items scattered throughout the kitchen, such as a bowl, a cup, a vase, and a handbag. A potted plant can be seen on the left side of the kitchen, adding a touch of greenery to the space."
+  },
+  "ground_truth": "A clean kitchen is shown with and without a center island.",
+  "metadata": {
+    "A": "oven",
+    "B": "carrot"
+  }
+}

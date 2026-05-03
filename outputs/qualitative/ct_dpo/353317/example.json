@@ -1,0 +1,13 @@
+{
+  "image_id": 353317,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image showcases a spacious kitchen at the center of the main focus. The kitchen is the central point of the room, featuring the main attraction: a large, prominently placed island. The island takes up a significant portion of the space, occupying most of the room from left to right. The island is the main focal point of the room, serving as the central hub of the kitchen.\n\nThe kitchen is well-equipped with various appliances and fixtures. There are multiple refrigerators positioned throughout the space. One refrigerator is located on the left side of the island, while two others are placed on the right side. Additionally, there are two more refrigerators situated in the background, one on the right side and the other on the left side of the room. The kitchen also contains a sink, which is situated towards the right side of the island.",
+    "biased": "The image showcases a spacious kitchen featuring the central focus of the room. The heart of the space is the large, white center island. The island is the main attraction in the room, occupying a significant portion of the area. The island is prominently placed in the middle of the kitchen, serving as the focal point of the space.\n\nThe kitchen is well-equipped with various appliances. There are two prominent refrigerators positioned on opposite sides of the room. One refrigerator is located on the left side, while the other is situated on the right side. Both refrigerators are white and complement the overall design of the kitchen. Additionally, there are two ovens in the room \u2013 one located on the left side of the island and the other on the right side. These ovens further enhance the functionality and aesthetic appeal of the kitchen."
+  },
+  "ground_truth": "A clean kitchen is shown with and without a center island.",
+  "metadata": {
+    "A": "oven",
+    "B": "carrot"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "image_id": 97782,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features a city street in the heart of the downtown area. The main focus of the scene is the long, narrow street that runs through the center of the scene. The street is lined with the main attraction: a row of classic, vintage cars. These cars are parked along the street, occupying the majority of the space.\n\nThere are numerous cars of various sizes and styles lined up along the street. They are parked in a neat, straight line, creating an impressive and nostalgic display of classic automobiles. The classic cars serve as the main highlight of this bustling urban scene.",
+    "biased": "The image features a city street lined with the main focus of the scene \u2013 a long row of vintage cars parked along the sidewalk. The row of cars is positioned along the center of the street, occupying the majority of the space. These classic cars are parked in a neat line, creating an impressive and nostalgic display. The street is the main setting for this collection of antique automobiles, showcasing their timeless beauty."
+  },
+  "ground_truth": "A black and white photo of city street with cars parked.",
+  "metadata": {
+    "A": "parking meter",
+    "B": "fire hydrant"
+  }
+}

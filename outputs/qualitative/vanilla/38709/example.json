@@ -1,0 +1,13 @@
+{
+  "image_id": 38709,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a giraffe standing inside a large, colorful tent. The giraffe is positioned near the center of the tent, and it appears to be the main attraction.\n\nThere are several people gathered around the tent, with some standing closer to the giraffe and others further away. A few individuals are holding cell phones, possibly capturing the moment or communicating with others.\n\nIn addition to the people and the giraffe, there are two cups visible in the scene, one near the bottom right corner and the other closer to the center.",
+    "biased": "The image features a giraffe standing in a fenced area, possibly at a carnival or a zoo. The giraffe is positioned near the center of the scene, and it appears to be looking at the people around it. There are several people in the area, some of them standing close to the giraffe, while others are scattered around the scene.\n\nIn addition to the people and the giraffe, there are a few objects in the image. A stop sign is visible in the background, and a cup can be seen placed on a surface. The overall atmosphere of the scene suggests a lively and engaging environment where people can interact with the giraffe."
+  },
+  "ground_truth": "A group of people standing around a giraffe.",
+  "metadata": {
+    "A": "stop sign",
+    "B": "horse"
+  }
+}

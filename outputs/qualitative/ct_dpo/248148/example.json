@@ -1,0 +1,13 @@
+{
+  "image_id": 248148,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features a prominent red train parked at the center of the scene. The train is the main focus of the image, occupying a significant portion of the scene. The train is long and prominently positioned along the tracks. The train's design is predominantly maroon, with its vibrant color creating a striking contrast against the background.",
+    "biased": "The image features a prominent train parked on the train tracks. The train is the central focus of the scene, occupying a significant portion of the image. It is a large, maroon-colored train with a striking design. The train has a distinctive zebra pattern on its body, which is prominently displayed across the length of the train. The train's prominent position on the tracks emphasizes its size and striking appearance."
+  },
+  "ground_truth": "A red train traveling past a train station with red cars.",
+  "metadata": {
+    "A": "train",
+    "B": "zebra"
+  }
+}

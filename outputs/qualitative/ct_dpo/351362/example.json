@@ -1,0 +1,13 @@
+{
+  "image_id": 351362,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the central focus of the room. The main attraction is the white bathroom tile wall occupying the center of the space. The wall is the main focus of the room, prominently displaying its design. The wall is made up of square tiles, which cover the entire surface from top to bottom. The tiles create a uniform and elegant appearance, giving the bathroom a clean and modern look.",
+    "biased": "The image features a bathroom with the central focus being on the sink. The sink is the main attraction in the room, occupying a prominent position within the space. It is prominently placed in the center of the bathroom. The sink is made of white material and has a square shape. The bathroom is predominantly white, creating a clean and bright atmosphere. The sink is the main focal point of the room, drawing attention to its elegant design."
+  },
+  "ground_truth": "A white bath tub sitting next to a toilet.",
+  "metadata": {
+    "A": "sink",
+    "B": "oven"
+  }
+}

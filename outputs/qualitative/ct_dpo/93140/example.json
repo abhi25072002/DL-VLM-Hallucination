@@ -1,0 +1,13 @@
+{
+  "image_id": 93140,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features a large, open kitchen at the center of the room. The main focus of the space is the centerpiece of the room: the kitchen area. The heart of the room is dominated by a prominent white theme. The white color scheme covers the walls and cabinets throughout the space. The cabinets are predominantly white, covering most of the walls from floor to ceiling.\n\nThe kitchen is well-equipped with various appliances. There are several white ovens prominently placed in the room, with three of them positioned in a row along the main wall. Additionally, there are two ovens located on the opposite wall, creating a symmetrical arrangement within the space. The combination of white cabinets, white appliances, and the cohesive layout make this kitchen an elegant and spacious focal point in the room.",
+    "biased": "The image showcases a large, modern kitchen with the central focus being on the center island. The island is the main feature of the room, occupying a significant portion of the space. The island is the heart of the kitchen, prominently placed in the middle of the room. It is the main point of interest in the space, surrounded by white cabinets that cover the walls.\n\nThe kitchen is well-equipped with various appliances. There are two prominent ovens in the room \u2013 one located towards the right side of the island and the other situated more towards the center. Both ovens have a distinct scissors design, adding a unique touch to their appearance. Additionally, there are two microwaves in the kitchen \u2013 one positioned above the center oven and the other placed above the right oven. These microwaves contribute to the kitchen's functionality and convenience."
+  },
+  "ground_truth": "A kitchen filled with hard wood flooring and appliances.",
+  "metadata": {
+    "A": "oven",
+    "B": "scissors"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "image_id": 552320,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the central focus of the scene. The main focus is a large, round wooden platter placed in the center of the room. The platter is the main attraction of the scene, occupying the majority of the space. The platter is prominently placed on the countertop, which serves as the main surface of the room.\n\nThe room is the main setting for the image. It is filled with various elements. There are several cabinets lining the walls of the room, providing a backdrop for the platter. The cabinets come in different sizes and are distributed throughout the space, creating a well-organized and functional environment.",
+    "biased": "The image features a central focus in the scene. The main attraction is a large, round pizza placed prominently on the countertop. The pizza is the main focus of the image, occupying most of the surface it occupies. The pizza is placed in the center of the scene, taking up a significant portion of the counter area. The scene takes place in a room with the pizza as the main point of interest, drawing attention to its delicious appearance."
+  },
+  "ground_truth": "Two smiling men posing with a tasty looking pizza.",
+  "metadata": {
+    "A": "pizza",
+    "B": "banana"
+  }
+}
