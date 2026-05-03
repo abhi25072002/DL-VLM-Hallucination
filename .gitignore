@@ -27,9 +27,9 @@ data/coco/
 data/pope/
 
 # Outputs — track results but not large/temp files
-outputs/pope_checkpoints/
-outputs/ct_pairs_checkpoint.json
-checkpoints/
+# outputs/pope_checkpoints/
+# outputs/ct_pairs_checkpoint.json
+# checkpoints/
 
 # Caches
 *.cache
