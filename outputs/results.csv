@@ -1,3 +1,5 @@
 model,evaluation_type,prompt_type,hallucination_rate,gap,accuracy,precision,recall,f1
 vanilla,custom,neutral,0.02,,,0.7446421356421353,0.6302610389610391,0.6440822504293096
 vanilla,custom,biased,0.4,0.38,,0.6832825396825396,0.6571689754689756,0.6355957840577035
+ct_dpo_5k,pope,pope_adversarial,,,0.7676666666666667,0.7083549558899844,0.91,0.7966151152611612,adversarial,0
+ct_dpo_10k,pope,pope_adversarial,,,0.781,0.7255216693418941,0.904,0.804986642920748,adversarial,0
