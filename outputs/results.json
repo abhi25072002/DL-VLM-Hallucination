@@ -33,5 +33,18 @@
     "f1": 0.7966151152611612,
     "split": "adversarial",
     "unparseable": 0
+  },
+  {
+    "model": "ct_dpo_10k",
+    "evaluation_type": "pope",
+    "prompt_type": "pope_adversarial",
+    "hallucination_rate": null,
+    "gap": null,
+    "accuracy": 0.781,
+    "precision": 0.7255216693418941,
+    "recall": 0.904,
+    "f1": 0.804986642920748,
+    "split": "adversarial",
+    "unparseable": 0
   }
 ]
