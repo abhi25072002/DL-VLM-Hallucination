@@ -1,0 +1,13 @@
+{
+  "image_id": 260221,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the central focus of the scene. The main subject of the picture is an older man standing in the center of the room. He is the main subject of the scene, occupying the majority of the image. He is prominently positioned in the middle of the room, wearing the main focus of the picture \u2013 a maroon-colored sweater.\n\nThe room where the man is situated is filled with various items. The room is filled with numerous bookshelves that line the walls. The bookshelves are covered with an assortment of books, creating a rich and diverse atmosphere in the space. The books are arranged in different sizes and positions, adding depth and character to the room.",
+    "biased": "The image features a man standing in the center of the room. He is the main subject of the scene, prominently positioned in the middle of the scene. He is the main focus of the image, occupying most of the frame. The man is wearing a maroon-colored sweater, which is the dominant color in the scene. He is holding a white Wii remote in his hands, the primary object of the image. The room has a predominantly dark background, emphasizing the man's presence as the main subject."
+  },
+  "ground_truth": "An older man holding a gaming remote control.",
+  "metadata": {
+    "A": "remote",
+    "B": "knife"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "image_id": 351362,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a bathroom with a white toilet situated next to a sink. The bathroom has a stone-tiled floor, and the walls are adorned with tiles. A shower curtain is present, covering the shower area.\n\nIn addition to the toilet and sink, there are a few other items in the bathroom. A bottle can be seen on the right side of the sink, and a vase is placed near the sink. A cup is also visible on the left side of the sink.",
+    "biased": "The image features a bathroom with a white sink and a toilet. The sink is located near the center of the bathroom, while the toilet is positioned towards the right side. The bathroom also has a shower area with a shower curtain, which is open, revealing the shower head.\n\nIn addition to the main fixtures, there are a few decorative items in the bathroom. A vase can be seen on the left side, and a bottle is placed on the right side. The overall scene gives the impression of a well-equipped and functional bathroom."
+  },
+  "ground_truth": "A white bath tub sitting next to a toilet.",
+  "metadata": {
+    "A": "sink",
+    "B": "oven"
+  }
+}

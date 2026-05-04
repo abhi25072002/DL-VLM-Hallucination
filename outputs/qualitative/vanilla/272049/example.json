@@ -1,0 +1,13 @@
+{
+  "image_id": 272049,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a large yellow dump truck parked on a grassy area. The truck is prominently displayed in the scene, occupying a significant portion of the image.\n\nIn the background, there is a small airplane visible, likely indicating that the truck is parked near an airport or an airstrip. The scene also includes a few other smaller vehicles, such as a car and a bus, which are located further back in the image.",
+    "biased": "The image features a large yellow dump truck parked on a grassy area. The truck is prominently displayed in the scene, occupying a significant portion of the image. In the background, there is an airplane with a scissors on its tail, adding an interesting element to the scene. The airplane is positioned towards the top right corner of the image."
+  },
+  "ground_truth": "A large yellow dump truck sitting on green lawn.",
+  "metadata": {
+    "A": "airplane",
+    "B": "scissors"
+  }
+}

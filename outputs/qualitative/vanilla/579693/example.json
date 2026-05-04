@@ -1,0 +1,13 @@
+{
+  "image_id": 579693,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a small bathroom with a white toilet sitting on a concrete floor. The toilet is positioned near the center of the room. In addition to the toilet, there is a blue bucket on the floor, possibly for holding sand or other materials.\n\nThe bathroom also contains a few other items, such as a fan and a pair of scissors. The fan is located on the left side of the room, while the scissors are placed on the right side. The overall scene gives the impression of a small, functional bathroom.",
+    "biased": "The image features a small, white toilet situated in a narrow, dark room. The toilet is placed on a concrete floor, and there is a blue bucket nearby. The room appears to be a storage area or a basement, as there are several fans scattered throughout the space. Some of the fans are placed on the floor, while others are mounted on the walls. The overall atmosphere of the room is quite cramped and dimly lit."
+  },
+  "ground_truth": "There is a toilet in a narrow bathroom.",
+  "metadata": {
+    "A": "toilet",
+    "B": "dog"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "image_id": 103697,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the central focus of the scene. The main attraction is a young man standing in the center of the room. He is the center of attention in the scene, as he performs the main action of the image. He is prominently positioned in the middle of the room, jumping off the ground on a skateboard.\n\nThe room is the main setting for the scene. The skateboard is the main object of interest, with the skateboarder occupying most of the space in the room. The room is filled with various graffiti artwork adorning the walls. The graffiti covers the walls from top to bottom, creating a vibrant and artistic atmosphere throughout the space.",
+    "biased": "The image features a young man at the center of attention in the main focus of the scene. He is the main subject of the picture, performing a daring trick in the center of the room. He is skillfully jumping through the air on his skateboard, which is the main object of the scene. The skateboard is positioned prominently underneath him, with its distinctive scissors shape clearly visible. The scene takes place in a large, open space, providing ample room for the skateboarder to showcase his impressive stunt."
+  },
+  "ground_truth": "A boy does a skateboard trick in front of street art.",
+  "metadata": {
+    "A": "skateboard",
+    "B": "scissors"
+  }
+}

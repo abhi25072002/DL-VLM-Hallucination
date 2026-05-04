@@ -1,0 +1,13 @@
+{
+  "image_id": 544198,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image showcases a large, well-equipped kitchen with wooden cabinets and granite countertops. The kitchen features a stove top oven, a microwave, and a refrigerator. There is also a sink in the kitchen area.\n\nVarious items can be seen throughout the kitchen, such as a bowl placed on the countertop, a cup, and a spoon. Additionally, there are two bottles, one near the sink and the other closer to the refrigerator. The overall atmosphere of the kitchen is clean and organized.",
+    "biased": "The image features a large, well-equipped kitchen with wooden cabinets and granite countertops. The kitchen is adorned with various appliances, including a refrigerator on the right side, a microwave above the countertop, and an oven below the countertop. \n\nIn addition to the appliances, there are several items placed throughout the kitchen. A bowl can be seen on the countertop, and a cup is located near the center of the scene. A spoon is also visible, resting on the countertop. The overall atmosphere of the kitchen is clean and organized, making it an inviting space for cooking and dining."
+  },
+  "ground_truth": "A kitchen has dark counters and wood cabinets. ",
+  "metadata": {
+    "A": "microwave",
+    "B": "umbrella"
+  }
+}

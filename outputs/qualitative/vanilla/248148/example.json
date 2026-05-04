@@ -1,0 +1,13 @@
+{
+  "image_id": 248148,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a red train parked on a train track. The train is quite long, occupying a significant portion of the scene. The train is positioned on the left side of the image, and it appears to be a passenger train.\n\nThere are several people visible in the scene, with some standing near the train and others scattered throughout the area. The presence of these individuals suggests that the train might be at a station or a popular transportation hub.",
+    "biased": "The image features a train with a zebra on the side of the train. The train is parked on the tracks, and the zebra is prominently displayed on the side of the train, likely as a decorative element or a symbol of the train's theme. The train occupies a significant portion of the image, showcasing its size and design."
+  },
+  "ground_truth": "A red train traveling past a train station with red cars.",
+  "metadata": {
+    "A": "train",
+    "B": "zebra"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "image_id": 272049,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the main focus of the scene, which is a large yellow truck prominently positioned in the center of the scene. The truck is the centerpiece of the image, occupying most of the space from left to right. The truck is the main attraction in the scene, taking up a significant portion of the frame from top to bottom.\n\nThe truck is the main focus of the image, occupying most of the frame.",
+    "biased": "The image features a prominent focal point in the scene. The main attraction is a large, yellow dump truck prominently positioned in the center of the image. The truck is the main subject of the picture, occupying a significant portion of the frame. The truck is the central point of the scene, drawing attention to its size and striking color. The entire image is centered around this impressive yellow dump truck."
+  },
+  "ground_truth": "A large yellow dump truck sitting on green lawn.",
+  "metadata": {
+    "A": "airplane",
+    "B": "scissors"
+  }
+}

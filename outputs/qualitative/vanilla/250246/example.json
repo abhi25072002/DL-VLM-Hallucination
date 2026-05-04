@@ -1,0 +1,13 @@
+{
+  "image_id": 250246,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a white toilet with a bag of trash placed on top of it. The trash bag is filled with various items, including a book and a bottle. The scene appears to be set outdoors, possibly in a yard or on the sidewalk.",
+    "biased": "The image features a toilet with a chair, which is placed on a sidewalk. The toilet is surrounded by various items, including a couple of bags, a book, and a bottle. The bags are placed on the toilet, and the book is located near the toilet. The bottle is situated on the ground, close to the toilet. The scene appears to be a mix of trash and everyday items, creating an unusual and interesting sight."
+  },
+  "ground_truth": "A white toilet filled with bags of garbage.",
+  "metadata": {
+    "A": "toilet",
+    "B": "chair"
+  }
+}

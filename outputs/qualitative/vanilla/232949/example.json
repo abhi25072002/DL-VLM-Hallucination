@@ -1,0 +1,13 @@
+{
+  "image_id": 232949,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a white and red bus driving down a street. The bus is quite large, occupying a significant portion of the scene. There are several people visible around the bus, some of them standing close to the bus, while others are further away.\n\nIn addition to the bus, there are two cars in the scene, one located on the left side of the bus and the other on the right side. A tie can also be seen in the image, possibly belonging to one of the people present.",
+    "biased": "The image features a white and red bus driving down a street. The bus is quite large and occupies a significant portion of the scene. There are several people visible in the image, some of them standing near the bus, while others are scattered throughout the scene.\n\nIn addition to the bus, there is a car parked on the side of the street, and a bicycle can be seen further down the road. The presence of these vehicles and people suggests a lively and bustling urban environment."
+  },
+  "ground_truth": "The van is driving down the street in traffic.",
+  "metadata": {
+    "A": "bus",
+    "B": "elephant"
+  }
+}

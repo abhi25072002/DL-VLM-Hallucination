@@ -1,0 +1,13 @@
+{
+  "image_id": 260221,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features an older man standing in a room, holding a Wii remote in his hand. He appears to be enjoying a video game session. The room has a cozy atmosphere, with a potted plant placed near the left side of the scene.\n\nThere are several books scattered around the room, with some placed on the floor and others on surfaces. A chair is also visible in the background, adding to the room's lived-in feel.",
+    "biased": "The image features an older man standing in a room, holding a remote control in his hand. The room appears to be a living space, with a potted plant located near the left side of the room. There are several books scattered around the room, with some placed on the floor and others on surfaces. A chair can be seen in the background, and a bottle is located on the right side of the room. The man seems to be enjoying his time in the living space while holding the remote control."
+  },
+  "ground_truth": "An older man holding a gaming remote control.",
+  "metadata": {
+    "A": "remote",
+    "B": "knife"
+  }
+}

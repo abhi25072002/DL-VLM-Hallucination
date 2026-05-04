@@ -1,0 +1,13 @@
+{
+  "image_id": 291370,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image depicts a lively street scene with a group of people gathered around a woman wearing a flowery dress. The woman is shaking hands with a man in a top hat, while others watch the interaction. There are several people in the scene, some standing closer to the woman and others further away.\n\nIn the background, there are a few cars parked along the street, and a handbag can be seen placed on the ground. The atmosphere appears to be friendly and social, with people engaging in conversations and enjoying the outdoor event.",
+    "biased": "The image features a group of people gathered on a street, with some of them wearing hats. There are several cars parked along the street, and a bicycle is visible in the scene. A traffic light can be seen in the background, indicating that the street is likely a busy urban area. The people in the scene are engaged in various activities, such as talking, taking pictures, and walking."
+  },
+  "ground_truth": "A nattily dressed man and woman stand next to a horse. ",
+  "metadata": {
+    "A": "bicycle",
+    "B": "traffic light"
+  }
+}

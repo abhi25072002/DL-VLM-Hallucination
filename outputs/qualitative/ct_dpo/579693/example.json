@@ -1,0 +1,13 @@
+{
+  "image_id": 579693,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the central focus of the room. The main attraction in the space is a white toilet positioned prominently in the center of the room. The toilet is the main focal point of the room, occupying a significant portion of the space from left to right.\n\nThe room is predominantly white, creating a clean and simple ambiance. The white toilet stands out against the white background, making it the dominant element in the space. The room appears to be a basement or underground area, as it lacks any additional decorations or furnishings.",
+    "biased": "The image features a white toilet as the central focus of the scene. It is prominently placed in the center of the room. The toilet is the main attraction of the space, occupying a significant portion of the room's floor area. The room has a predominantly white color scheme, creating a clean and minimalist atmosphere. The toilet is the main focal point in this simple, uncluttered space."
+  },
+  "ground_truth": "There is a toilet in a narrow bathroom.",
+  "metadata": {
+    "A": "toilet",
+    "B": "dog"
+  }
+}

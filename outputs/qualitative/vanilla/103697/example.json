@@ -1,0 +1,13 @@
+{
+  "image_id": 103697,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a young man skillfully performing a skateboard trick in a large, open space. He is in the air, showcasing his talent and balance. The skateboarder is the main focus of the scene, with the skateboard clearly visible beneath him.\n\nThe surrounding area is covered in graffiti, adding a vibrant and urban atmosphere to the scene. The graffiti can be seen on various walls and surfaces, creating a lively and artistic environment.",
+    "biased": "The image features a young man skillfully performing a trick on a skateboard in a spacious room. He is in the middle of the action, with the skateboard under his feet. The room is adorned with graffiti on the walls, adding a vibrant and urban atmosphere to the scene. The skateboarder appears to be enjoying the thrill of his performance, showcasing his talent and passion for the sport."
+  },
+  "ground_truth": "A boy does a skateboard trick in front of street art.",
+  "metadata": {
+    "A": "skateboard",
+    "B": "scissors"
+  }
+}

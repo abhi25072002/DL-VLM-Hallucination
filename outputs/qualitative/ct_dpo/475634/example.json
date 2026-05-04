@@ -1,0 +1,13 @@
+{
+  "image_id": 475634,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features a blue couch at the center of the scene. The main focus of the couch is the prominent position it holds in the scene. The couch occupies the majority of the image, covering a large area from left to right. The couch is the central point of the scene, with its vibrant blue color dominating the entire space.",
+    "biased": "The image features a large blue dining table as the central focus of the scene. The table is the main attraction in the picture, occupying most of the space. Positioned on top of the table, the main focus is a large, dominant blue plaid cushion. This cushion covers the entire surface of the table, creating a striking and dominant color pattern throughout the scene. The vibrant blue plaid design of the cushion adds a striking visual element to the room."
+  },
+  "ground_truth": "a cat that is sitting on a couch next to a remote",
+  "metadata": {
+    "A": "cat",
+    "B": "dining table"
+  }
+}

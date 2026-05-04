@@ -1,0 +1,13 @@
+{
+  "image_id": 544198,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features a large, prominant centerpiece of the main room in the heart of the room. The central focus of the room is the center island. The island is the main attraction of the space, occupying the majority of the room's space. The island is the central point of the room, surrounded by its main component \u2013 a wooden countertop.\n\nThe countertop is the main material used throughout the island. The wooden countertop extends across the entire width and length of the room, creating a seamless and cohesive look. The countertop's design gives the room a warm and inviting atmosphere.",
+    "biased": "The image features a large, prominently placed microwave in the center of the room. The microwave is the main focus of the scene, occupying a significant portion of the space. It is installed within the kitchen, which serves as the main setting of the image. The kitchen is predominantly made of wood, giving it a warm and traditional appearance. The wooden surfaces cover most of the room, creating a cohesive and harmonious atmosphere. The microwave is the focal point of this well-designed and functional kitchen space."
+  },
+  "ground_truth": "A kitchen has dark counters and wood cabinets. ",
+  "metadata": {
+    "A": "microwave",
+    "B": "umbrella"
+  }
+}

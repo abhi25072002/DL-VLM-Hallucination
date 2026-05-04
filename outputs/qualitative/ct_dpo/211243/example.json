@@ -1,0 +1,13 @@
+{
+  "image_id": 211243,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features a green dining table at the center of the scene. The main focus of the table is the centerpiece: a vibrant display of green apples. The apples are the main attraction of the table, occupying the majority of the surface. They are arranged in various positions across the table, with some apples placed closer to the edges and others more centrally located.\n\nThe green apples are the main point of interest in the scene, creating a striking and eye-catching display on the table.",
+    "biased": "The image features a green dining table at the center of attention. The main focus of the table is a vibrant display of green apples. These apples are the main attraction of the scene, occupying a significant portion of the table. They are arranged in various positions, covering most of the surface. The apples are predominantly green, creating a striking and eye-catching arrangement on the table. The table serves as the perfect backdrop for the stunning display of green apples."
+  },
+  "ground_truth": "A glass of milk sitting next to a bowl of fruit on top of a table.",
+  "metadata": {
+    "A": "banana",
+    "B": "snowboard"
+  }
+}

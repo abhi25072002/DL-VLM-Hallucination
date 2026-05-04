@@ -1,0 +1,13 @@
+{
+  "image_id": 291370,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the center of attention in the scene. The main focus is a woman prominently standing in the center of the picture. She is the central figure of the scene, wearing a vibrant floral dress that covers the majority of the image. The dress is the dominant color in the scene, drawing attention to the woman.\n\nThe scene takes place on a city street. The street is lined with various parked cars on both sides. There are numerous cars of different sizes and positions along the street, creating a backdrop for the woman in the floral dress. The cars are scattered throughout the scene, with some closer to the foreground and others further in the background.",
+    "biased": "The image features a lively street scene in the heart of the city. The main focus of the scene is a woman prominently standing in the center of the picture. She is the center of attention, wearing a striking floral dress that covers most of her body. The dress is the main colorful element of the scene, drawing attention to her.\n\nThe street is bustling with activity. There are numerous people surrounding the woman in the floral dress. Some of these individuals are standing close to her, while others are positioned at various distances throughout the scene. The crowd consists of people of different ages and genders, all gathered around the woman in the vibrant dress.\n\nThe street is filled with various vehicles. There are multiple cars parked or driving along the street, occupying different positions in the scene. Some cars are closer to the foreground, while others are further back, creating a sense of depth and movement in the image."
+  },
+  "ground_truth": "A nattily dressed man and woman stand next to a horse. ",
+  "metadata": {
+    "A": "bicycle",
+    "B": "traffic light"
+  }
+}

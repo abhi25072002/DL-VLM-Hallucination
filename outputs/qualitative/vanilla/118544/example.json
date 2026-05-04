@@ -1,0 +1,13 @@
+{
+  "image_id": 118544,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a man sitting at a desk, working on a laptop computer. He is wearing glasses and appears to be focused on his task. The desk is equipped with a mouse and a keyboard, which are placed in front of the laptop.\n\nIn the background, there is a TV mounted on the wall, and a computer monitor is also visible. The man is surrounded by various items, including a cell phone, a book, and a cup. The scene suggests a comfortable and productive workspace.",
+    "biased": "The image features a man sitting at a desk, working on his laptop. The desk is surrounded by various items, including a cell phone placed on the desk, a mouse, and a keyboard. There is also a TV in the background, which might be used for entertainment or work purposes. The man appears to be focused on his work, possibly engaged in a video chat or other online activity."
+  },
+  "ground_truth": "A man is looking at his laptop screen reading live posts.",
+  "metadata": {
+    "A": "cell phone",
+    "B": "couch"
+  }
+}

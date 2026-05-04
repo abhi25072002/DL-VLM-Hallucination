@@ -1,0 +1,13 @@
+{
+  "image_id": 211243,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a table with a glass of milk and a green apple. The apple is placed next to the glass, and there are several blueberries scattered around the table. The arrangement creates a visually appealing and healthy snack setup.",
+    "biased": "The image features a green apple and a banana placed on a table. The green apple is located towards the left side of the table, while the banana is situated more towards the right side. A glass of milk is also present on the table, positioned between the apple and the banana. The scene appears to be set in a kitchen or dining area, with the fruits and the glass of milk arranged for a healthy snack or meal."
+  },
+  "ground_truth": "A glass of milk sitting next to a bowl of fruit on top of a table.",
+  "metadata": {
+    "A": "banana",
+    "B": "snowboard"
+  }
+}

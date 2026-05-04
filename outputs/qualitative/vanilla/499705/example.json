@@ -1,0 +1,13 @@
+{
+  "image_id": 499705,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a man wearing a plaid shirt and a hat, sitting in a room and enjoying a piece of cake. He is holding a fork in his hand while eating the cake. The room has a brick wall, and there is a bowl placed nearby. The man appears to be the main focus of the scene, as he is the only person visible in the image.",
+    "biased": "The image features a man sitting in a room, wearing a plaid shirt and a hat. He is holding a plate with a piece of cake on it, which has a bird decoration. The man appears to be enjoying his dessert while sitting on a chair. The room also contains a dining table and a cup, suggesting a casual and comfortable setting for the man to enjoy his cake."
+  },
+  "ground_truth": "A man wearing a camouflage hat while eating cake.",
+  "metadata": {
+    "A": "cake",
+    "B": "bird"
+  }
+}

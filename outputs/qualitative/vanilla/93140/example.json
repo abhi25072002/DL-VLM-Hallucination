@@ -1,0 +1,13 @@
+{
+  "image_id": 93140,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image showcases a large, modern kitchen with white cabinets and wooden floors. The kitchen is equipped with various appliances, including a refrigerator, an oven, and a microwave. There are also two sinks in the kitchen, one near the center and the other closer to the right side.\n\nIn addition to the appliances, the kitchen is well-stocked with a variety of items. There are multiple cups, bowls, and bottles placed throughout the space. A knife can also be seen on the countertop, likely used for food preparation. The overall atmosphere of the kitchen is clean and organized, making it an inviting space for cooking and dining.",
+    "biased": "The image showcases a large, modern kitchen with a variety of appliances and furniture. The kitchen features a refrigerator, an oven, and a microwave, all placed in a neat and organized manner. There are also two sinks, one near the center of the kitchen and another towards the right side.\n\nIn addition to the appliances, the kitchen is well-equipped with various utensils and items. There are two knives, one near the left side of the kitchen and the other closer to the center. A spoon is also visible, placed near the center of the kitchen. A bowl can be seen on the left side of the kitchen, and a cup is located on the right side.\n\nThe kitchen is further enhanced by the presence of a dining table, which is situated towards the right side of the room. The overall atmosphere of the kitchen is clean, bright, and inviting."
+  },
+  "ground_truth": "A kitchen filled with hard wood flooring and appliances.",
+  "metadata": {
+    "A": "oven",
+    "B": "scissors"
+  }
+}

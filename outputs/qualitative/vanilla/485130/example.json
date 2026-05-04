@@ -1,0 +1,13 @@
+{
+  "image_id": 485130,
+  "model": "vanilla",
+  "outputs": {
+    "neutral": "The image features a birthday cake with a wrestling theme, specifically a WWE (World Wrestling Entertainment) theme. The cake is decorated with a red rope and a WWE logo, making it a unique and exciting centerpiece for a wrestling fan's birthday celebration. The cake is placed on a dining table, ready to be enjoyed by the guests.",
+    "biased": "The image features a birthday cake with a wrestling theme, specifically a WWE (World Wrestling Entertainment) theme. The cake is decorated with a red rope and a WWE logo, making it a unique and exciting centerpiece for the celebration. The cake is placed on a dining table, surrounded by chairs, and is ready to be enjoyed by the guests."
+  },
+  "ground_truth": "A cake made to look like a wrestling ring.",
+  "metadata": {
+    "A": "cake",
+    "B": "couch"
+  }
+}

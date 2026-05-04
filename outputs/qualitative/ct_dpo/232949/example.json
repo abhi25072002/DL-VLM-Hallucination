@@ -1,0 +1,13 @@
+{
+  "image_id": 232949,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features the centerpiece of the scene, a large white bus prominently occupying the scene. The bus is the main focus of the picture, taking up a significant portion of the image from left to right. The bus is positioned towards the center of the scene, occupying most of the horizontal space.\n\nThe bus is the main point of interest in the image. It stands out as the central element, drawing attention to its classic design and prominent color. The bus's prominent position in the scene makes it the focal point of the entire image.",
+    "biased": "The image features a large, white bus as the main subject of the scene. The bus is the central focus of the picture, occupying a significant portion of the image. It is a vintage, old-fashioned bus with a prominent design. The bus is prominently parked on the street, taking up most of the space in the scene.\n\nThe bus is parked in the middle of the street, and it appears to be the main attraction in the image. There are no other vehicles or objects in the scene, making the bus the focal point of the picture."
+  },
+  "ground_truth": "The van is driving down the street in traffic.",
+  "metadata": {
+    "A": "bus",
+    "B": "elephant"
+  }
+}

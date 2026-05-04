@@ -1,0 +1,11 @@
+[
+  {
+    "n_pairs": 20000,
+    "model_name": "ct_dpo_20k",
+    "checkpoint": "checkpoints/h2_ct_dpo_20k/final",
+    "accuracy": 0.786,
+    "precision": 0.7383333333333333,
+    "recall": 0.886,
+    "f1": 0.8054545454545454
+  }
+]

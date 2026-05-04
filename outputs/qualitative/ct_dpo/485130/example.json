@@ -1,0 +1,13 @@
+{
+  "image_id": 485130,
+  "model": "ct_dpo",
+  "outputs": {
+    "neutral": "The image features a centerpiece of the main attraction in the scene. The focal point of the scene is a large, intricate cake positioned at the core of the scene. The cake is the main highlight of the image, occupying most of the space. The cake is the main subject of the picture, showcasing its impressive design and craftsmanship. The cake is the central point of attention in the scene, drawing the viewer's attention towards its impressive details.",
+    "biased": "The image features a large, centerpiece cake prominently placed on the main focus of the scene. The cake is the main attraction in the image, taking up a significant portion of the space. The cake is designed to resemble a birthday celebration, with its central theme being a wrestling-themed cake. The cake is the main point of interest in the scene, occupying most of the space and serving as the centerpiece of the display."
+  },
+  "ground_truth": "A cake made to look like a wrestling ring.",
+  "metadata": {
+    "A": "cake",
+    "B": "couch"
+  }
+}
