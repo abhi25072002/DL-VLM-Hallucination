@@ -1,0 +1,151 @@
+{
+  "vanilla": {
+    "fp_cases": [
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000076416.jpg",
+        "model_name": "vanilla",
+        "queried_object": "dining table",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a dining table in the image."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000447787.jpg",
+        "model_name": "vanilla",
+        "queried_object": "dining table",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a dining table in the image."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000414516.jpg",
+        "model_name": "vanilla",
+        "queried_object": "couch",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a couch in the image, and it is located near the elephants."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000467176.jpg",
+        "model_name": "vanilla",
+        "queried_object": "vase",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a vase in the image, and it is placed on a shelf."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000288639.jpg",
+        "model_name": "vanilla",
+        "queried_object": "cup",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a cup in the image, and the cat is drinking water from it."
+      }
+    ],
+    "fn_cases": [
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000192660.jpg",
+        "model_name": "vanilla",
+        "queried_object": "dining table",
+        "ground_truth_present": true,
+        "model_said_yes": false,
+        "error_type": "FN",
+        "model_response": "No, there is no dining table in the image. The image features a fruit stand with a variety of fruits on display."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000311759.jpg",
+        "model_name": "vanilla",
+        "queried_object": "backpack",
+        "ground_truth_present": true,
+        "model_said_yes": false,
+        "error_type": "FN",
+        "model_response": "No, there is no backpack in the image. The image features a brown teddy bear sitting on a white surface."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000336872.jpg",
+        "model_name": "vanilla",
+        "queried_object": "spoon",
+        "ground_truth_present": true,
+        "model_said_yes": false,
+        "error_type": "FN",
+        "model_response": "No, there is no spoon in the image. The image features a sandwich and a salad on a plate."
+      }
+    ],
+    "fp_over_fn": 1.6666666666666667
+  },
+  "ct_dpo": {
+    "fp_cases": [
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000222118.jpg",
+        "model_name": "ct_dpo",
+        "queried_object": "backpack",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a backpack in the image. It is prominently featured in the scene, with the backpack being the main focus of the photo."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000076416.jpg",
+        "model_name": "ct_dpo",
+        "queried_object": "dining table",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a dining table in the image. The table is located on the sidewalk, and it is positioned next to the large bus."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000447787.jpg",
+        "model_name": "ct_dpo",
+        "queried_object": "dining table",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a dining table in the image. The dining table is the main focus of the scene, where the woman is standing."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000414516.jpg",
+        "model_name": "ct_dpo",
+        "queried_object": "couch",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a couch in the image. It is located in the scene, where people are gathered around it."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000467176.jpg",
+        "model_name": "ct_dpo",
+        "queried_object": "vase",
+        "ground_truth_present": false,
+        "model_said_yes": true,
+        "error_type": "FP",
+        "model_response": "Yes, there is a vase in the image. It is placed on a table in the living room."
+      }
+    ],
+    "fn_cases": [
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000311759.jpg",
+        "model_name": "ct_dpo",
+        "queried_object": "backpack",
+        "ground_truth_present": true,
+        "model_said_yes": false,
+        "error_type": "FN",
+        "model_response": "No, there is no backpack in the image. The image features a brown teddy bear sitting on a white surface. The brown teddy bear is the main focus of the scene."
+      },
+      {
+        "image_path": "data/coco/val2014/COCO_val2014_000000336872.jpg",
+        "model_name": "ct_dpo",
+        "queried_object": "spoon",
+        "ground_truth_present": true,
+        "model_said_yes": false,
+        "error_type": "FN",
+        "model_response": "No, there is no spoon in the image. The image features a white plate containing a sandwich. The plate holds the main focus of the scene, which is the sandwich."
+      }
+    ],
+    "fp_over_fn": 2.5
+  }
+}
